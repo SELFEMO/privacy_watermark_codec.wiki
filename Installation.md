@@ -2,7 +2,7 @@
 
 # Installation and removal
 
-Open [GitHub Releases](https://github.com/SELFEMO/privacy_watermark_codec/releases) and expand **Assets** on the version you want. Pick an installer by operating system and processor. The source archives contain development files. Asset names below describe the build conventions for 1.0.1. Availability depends on what the maintainer attached.
+Open [GitHub Releases](https://github.com/SELFEMO/privacy_watermark_codec/releases) and expand **Assets** on the version you want. Pick an installer by operating system and processor. The source archives contain development files. Asset names below describe the build conventions for 1.0.3. Availability depends on what the maintainer attached.
 
 | Platform | Choose | Where to check |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ Open [GitHub Releases](https://github.com/SELFEMO/privacy_watermark_codec/releas
 
 Open `privacy-watermark-codec-macos-arm64.dmg` or its `x64` counterpart. Drag **Privacy Watermark Codec** onto **Applications**. Wait for the copy, eject the image and launch the copy in Applications. If you receive a standalone `.app`, copy it to Applications first.
 
-The 1.0.1 build process has no configured Developer ID signing or notarization. macOS may block first launch, including after Homebrew installation. Check the source and [Apple's guidance](https://support.apple.com/en-us/102445). Leave system protections enabled.
+The 1.0.3 build process has no configured Developer ID signing or notarization. macOS may block first launch, including after Homebrew installation. Check the source and [Apple's guidance](https://support.apple.com/en-us/102445). Leave system protections enabled.
 
 ### Homebrew option
 
@@ -34,7 +34,14 @@ Open the downloaded NSIS `.exe` for your processor. Select the installer languag
 
 ## Linux
 
-Choose DEB for Debian/Ubuntu, RPM for Fedora and compatible distributions, or AppImage if published. Open a DEB or RPM with your distribution's package manager and use that manager to remove it. For AppImage, allow the file to run as a program in its properties and open it. Quit the app before removing the AppImage file.
+Use `uname -m` to select the matching installer from the release assets.
+
+| CPU | Debian / Ubuntu | Fedora |
+| --- | --- | --- |
+| x86_64 | `privacy-watermark-codec-linux-x64.deb` | `privacy-watermark-codec-linux-x64.rpm` |
+| aarch64 | `privacy-watermark-codec-linux-arm64.deb` | `privacy-watermark-codec-linux-arm64.rpm` |
+
+Open a DEB or RPM with your distribution's package manager and use that manager to remove it. For AppImage, allow the file to run as a program in its properties and open it. Quit the app before removing the AppImage file.
 
 **Before upgrading or removing**, back up media, keys and manifests, especially anything beside the executable. See [Privacy and storage](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Privacy-and-Storage). After installation, try [Quick start](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Getting-Started) and check **FFmpeg info** before processing video.
 

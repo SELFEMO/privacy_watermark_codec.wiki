@@ -2,7 +2,7 @@
 
 # 安装与卸载
 
-打开 [GitHub Releases](https://github.com/SELFEMO/privacy_watermark_codec/releases)，在目标版本下展开 **Assets**，按系统和处理器选择安装包。源码压缩包用于开发。下文以 1.0.1 的产物命名规则为例，实际可下载的文件以该版本附件为准。
+打开 [GitHub Releases](https://github.com/SELFEMO/privacy_watermark_codec/releases)，在目标版本下展开 **Assets**，按系统和处理器选择安装包。源码压缩包用于开发。下文以 1.0.3 的产物命名规则为例，实际可下载的文件以该版本附件为准。
 
 | 平台 | 选择 | 如何查看 |
 | --- | --- | --- |
@@ -14,7 +14,7 @@
 
 打开 `privacy-watermark-codec-macos-arm64.dmg` 或对应的 `x64` 镜像。将 **Privacy Watermark Codec** 拖到右侧的**应用程序**，复制完成后弹出镜像，再从“应用程序”启动。如果拿到的是独立 `.app`，先复制到“应用程序”。
 
-1.0.1 的构建流程未配置 Developer ID 签名与公证。即使通过 Homebrew 安装，macOS 也可能阻止首次打开。请核实来源并参阅 [Apple 的说明](https://support.apple.com/zh-cn/102445)，保持系统安全保护开启。
+1.0.3 的构建流程未配置 Developer ID 签名与公证。即使通过 Homebrew 安装，macOS 也可能阻止首次打开。请核实来源并参阅 [Apple 的说明](https://support.apple.com/zh-cn/102445)，保持系统安全保护开启。
 
 ### 通过 Homebrew 管理
 
@@ -34,7 +34,14 @@ brew uninstall --cask selfemo/tap/privacy-watermark-codec
 
 ## Linux
 
-Debian/Ubuntu 选择 DEB，Fedora 等发行版选择 RPM。通过系统软件包管理器打开并安装，卸载时也使用该管理器。若发行版附件提供 AppImage，在文件属性中允许作为程序执行，打开即可使用。退出后删除该 AppImage 文件即可移除程序。
+运行 `uname -m` 查看处理器架构，再从发行附件中选择对应的安装包。
+
+| CPU | Debian / Ubuntu | Fedora |
+| --- | --- | --- |
+| x86_64 | `privacy-watermark-codec-linux-x64.deb` | `privacy-watermark-codec-linux-x64.rpm` |
+| aarch64 | `privacy-watermark-codec-linux-arm64.deb` | `privacy-watermark-codec-linux-arm64.rpm` |
+
+通过系统软件包管理器打开并安装，卸载时也使用该管理器。若发行版附件提供 AppImage，在文件属性中允许作为程序执行，打开即可使用。退出后删除该 AppImage 文件即可移除程序。
 
 **升级或卸载前**先备份媒体、密钥和证据清单，特别注意可执行文件旁的资料，详见[隐私与存储](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Privacy-and-Storage-zh-CN)。安装后建议先完成[快速开始](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Getting-Started-zh-CN)，处理视频前查看 **FFmpeg 信息**。
 

@@ -1,6 +1,6 @@
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/SELFEMO/privacy_watermark_codec/assets/logo.png" width="112" height="112" alt="Privacy Watermark Codec"></p>
 <h1 align="center">Privacy Watermark Codec<br>图隐私水印编解码器</h1>
-<p align="center"><a href="https://github.com/SELFEMO/privacy_watermark_codec/wiki/Getting-Started">English</a>　·　<a href="https://github.com/SELFEMO/privacy_watermark_codec/wiki/Getting-Started-zh-CN">简体中文</a>　·　1.0.1</p>
+<p align="center"><a href="https://github.com/SELFEMO/privacy_watermark_codec/wiki/Getting-Started">English</a>　·　<a href="https://github.com/SELFEMO/privacy_watermark_codec/wiki/Getting-Started-zh-CN">简体中文</a>　·　1.0.3</p>
 
 Embed an encrypted note in a photo or video, recover it with your key, and inspect changes on your own computer.
 

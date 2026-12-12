@@ -47,17 +47,23 @@ npm run desktop:dev
 
 | 命令 | 预期输出 |
 | --- | --- |
-| `npm run desktop:build` | Windows 默认 NSIS，macOS 默认 APP 和 DMG，Linux 默认 AppImage |
+| `npm run desktop:build` | Windows 默认 NSIS，macOS 默认 APP 和 DMG，Linux 默认 DEB 和 RPM |
 | `npm run desktop:build:windows` | NSIS 安装包 |
-| `npm run desktop:build:linux` | 目标为 DEB、RPM 和 AppImage，请核对实际完成的包 |
+| `npm run desktop:build:linux` | 当前主机架构的 DEB 和 RPM |
+| `npm run desktop:build:linux:x64` | x64 的 DEB 和 RPM |
+| `npm run desktop:build:linux:arm64` | ARM64 的 DEB 和 RPM |
+| `npm run desktop:build:linux:all` | 先构建 x64，再构建 ARM64，共四个安装包 |
+| `npm run tauri:build:linux:appimage` | 当前主机架构的可选 AppImage |
 | `npm run tauri:build:macos` | 仅应用包 |
 | `npm run desktop:build:macos:all` | 先 ARM64 后 Intel，保留两组 APP 和 DMG |
 
-请在有 Finder 桌面的 Mac 上制作双语 DMG。双架构构建需要 `aarch64-apple-darwin` 和 `x86_64-apple-darwin` 两个 Rust 目标及配套媒体工具。1.0.1 已在本地完成 Apple 芯片版构建和挂载布局检查，本轮未确认 Intel、Windows 或 Linux 的构建结果。
+在 Ubuntu 26.04 x64 上首次交叉编译 ARM64 前，依次执行 `rustup target add aarch64-unknown-linux-gnu` 和 `bash scripts/prepare-linux-arm64.sh`。请保留 `temp/linux-arm64/` 下的交叉编译器和 sysroot。环境准备与安装包检查步骤见 [Linux 构建指南](https://github.com/SELFEMO/privacy_watermark_codec/blob/main/LINUX_ARM64_BUILD.md)。
+
+请在有 Finder 桌面的 Mac 上制作双语 DMG。双架构构建需要 `aarch64-apple-darwin` 和 `x86_64-apple-darwin` 两个 Rust 目标及配套媒体工具。此前的构建和 DMG 挂载布局检查仅覆盖 1.0.1 的 Apple 芯片版本。
 
 ## 发布 macOS 正式版
 
-1. 保持应用、核心、npm 和 Tauri 版本一致。版本 `1.0.1` 的正式标签为 `release-v1.0.1`。Windows 标签工作流上传的是工作流产物，macOS 发行附件需要单独准备。
+1. 保持应用、核心、npm 和 Tauri 版本一致。版本 `1.0.3` 的正式标签为 `release-v1.0.3`。Windows 标签工作流上传的是工作流产物，macOS 发行附件需要单独准备。
 2. 在应用仓库的 Actions Secrets 中设置 `HOMEBREW_TAP_TOKEN`，将写权限限制在 Tap 仓库内容，并允许工作流更新默认分支。文档中不要填写真实令牌。
 3. 检查两个镜像，将 `privacy-watermark-codec-macos-arm64.dmg` 和 `privacy-watermark-codec-macos-x64.dmg` 原名附到发行草稿。两份附件上传完毕后再发布。
 4. Homebrew 工作流跳过预发布版，核对正式标签和两份资产摘要后，更新 `Casks/privacy-watermark-codec.rb`。确认 Actions 结果和 Tap 实际条目后再宣布可用。

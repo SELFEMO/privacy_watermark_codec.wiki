@@ -31,7 +31,7 @@
 
 ## 后端如何核验
 
-1.0.1 注册了 Tauri 命令 `verify_evidence_manifest_cmd`。当前桌面界面显示清单路径，尚无独立核验表单。该命令分别返回两项结果。
+1.0.3 注册了 Tauri 命令 `verify_evidence_manifest_cmd`。当前桌面界面显示清单路径，尚无独立核验表单。该命令分别返回两项结果。
 
 - `manifestStatus` 表示持钥核验结果，取值为 `ok` 或 `mismatch`。软件序列化不含签名的清单字段，追加派生密钥并计算 SHA-256。密码核验使用记录的盐值和迭代次数。缺少派生信息的旧清单可能需要密钥文件。
 - `selectedFileStatus` 取值为 `matches_original`、`matches_output`、`mismatch` 或 `not_checked`。匹配范围是这份清单中的**任意条目**。清单核验失败时，不应采信文件匹配结果。

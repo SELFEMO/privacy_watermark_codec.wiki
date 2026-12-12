@@ -16,7 +16,7 @@ The most informative comparison uses two files and the same credential. Decode t
 
 ## What was observed
 
-These are **historical examples** from the [validation record](https://github.com/SELFEMO/privacy_watermark_codec/blob/main/VALIDATION.md), not a new 1.0.1 benchmark. The first three rows belong to one photo series. The JPEG rows use a different 1024 × 768 synthetic fixture.
+These are **historical examples** from the [validation record](https://github.com/SELFEMO/privacy_watermark_codec/blob/main/VALIDATION.md), not a new 1.0.3 benchmark. The first three rows belong to one photo series. The JPEG rows use a different 1024 × 768 synthetic fixture.
 
 | Sample | Payload authentication | Visual finding |
 | --- | --- | --- |

@@ -16,7 +16,7 @@
 
 ## 历史样本说明了什么
 
-下表摘自[历史验证记录](https://github.com/SELFEMO/privacy_watermark_codec/blob/main/VALIDATION.md)，**未针对 1.0.1 重新跑分**。前三行来自同一张照片及其副本，后两行使用另一份 1024 × 768 合成样本。
+下表摘自[历史验证记录](https://github.com/SELFEMO/privacy_watermark_codec/blob/main/VALIDATION.md)，**未针对 1.0.3 重新跑分**。前三行来自同一张照片及其副本，后两行使用另一份 1024 × 768 合成样本。
 
 | 样本 | 正文认证 | 画面判断 |
 | --- | --- | --- |

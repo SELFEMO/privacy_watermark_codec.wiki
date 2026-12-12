@@ -31,7 +31,7 @@ A mismatch can result from changing metadata alone. For visual differences use [
 
 ## What the backend verifies
 
-Version 1.0.1 registers the Tauri command `verify_evidence_manifest_cmd`. The desktop UI displays manifest paths but has no dedicated verification form. The command returns two separate findings.
+Version 1.0.3 registers the Tauri command `verify_evidence_manifest_cmd`. The desktop UI displays manifest paths but has no dedicated verification form. The command returns two separate findings.
 
 - `manifestStatus` is `ok` or `mismatch` for the key-bound check. The app serializes the unsigned manifest fields, appends the derived key and computes SHA-256. Password verification uses the recorded salt and iteration count. An older record without derivation data can require the key file.
 - `selectedFileStatus` is `matches_original`, `matches_output`, `mismatch` or `not_checked`. A match can be against **any** entry in that manifest. Do not rely on the file match if the manifest check failed.

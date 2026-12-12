@@ -11,7 +11,7 @@ Choose a tab by the question you want to answer. Only **Encode** creates marked 
 | Inspect an image without credentials | Unknown image scan | Public header findings and readable metadata clues |
 | Check the video tools | FFmpeg info | Bundled tools, paths, version and digest status |
 
-## File selection in 1.0.1
+## File selection in 1.0.3
 
 | Tab | Image extensions | Video extensions |
 | --- | --- | --- |
