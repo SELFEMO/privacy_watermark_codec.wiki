@@ -57,7 +57,7 @@ npm run desktop:dev
 | `npm run tauri:build:macos` | 仅应用包 |
 | `npm run desktop:build:macos:all` | 先 ARM64 后 Intel，保留两组 APP 和 DMG |
 
-在 Ubuntu 26.04 x64 上首次交叉编译 ARM64 前，依次执行 `rustup target add aarch64-unknown-linux-gnu` 和 `bash scripts/prepare-linux-arm64.sh`。请保留 `temp/linux-arm64/` 下的交叉编译器和 sysroot。环境准备与安装包检查步骤见 [Linux 构建指南](https://github.com/SELFEMO/privacy_watermark_codec/blob/main/LINUX_ARM64_BUILD.md)。
+在 Ubuntu 26.04 x64 上首次交叉编译 ARM64 前，依次执行 `rustup target add aarch64-unknown-linux-gnu` 和 `bash scripts/prepare-linux-arm64.sh`。请保留 `temp/linux-arm64/` 下的交叉编译器和 sysroot。环境准备与安装包检查步骤见 [Linux 构建指南](https://github.com/SELFEMO/privacy_watermark_codec/blob/main/LINUX_BUILD.zh-CN.md)。
 
 请在有 Finder 桌面的 Mac 上制作双语 DMG。双架构构建需要 `aarch64-apple-darwin` 和 `x86_64-apple-darwin` 两个 Rust 目标及配套媒体工具。此前的构建和 DMG 挂载布局检查仅覆盖 1.0.1 的 Apple 芯片版本。
 

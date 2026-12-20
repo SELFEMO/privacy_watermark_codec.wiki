@@ -57,7 +57,7 @@ Run one matching command at the project root. Save previous packages elsewhere f
 | `npm run tauri:build:macos` | Application bundle only |
 | `npm run desktop:build:macos:all` | ARM64 followed by Intel, retaining both APP/DMG pairs |
 
-Before the first ARM64 cross-build on Ubuntu 26.04 x64, run `rustup target add aarch64-unknown-linux-gnu`, then `bash scripts/prepare-linux-arm64.sh`. Keep the compiler and sysroot in `temp/linux-arm64/`. The [Linux build guide](https://github.com/SELFEMO/privacy_watermark_codec/blob/main/LINUX_ARM64_BUILD.md) covers setup and package inspection.
+Before the first ARM64 cross-build on Ubuntu 26.04 x64, run `rustup target add aarch64-unknown-linux-gnu`, then `bash scripts/prepare-linux-arm64.sh`. Keep the compiler and sysroot in `temp/linux-arm64/`. The [Linux build guide](https://github.com/SELFEMO/privacy_watermark_codec/blob/main/LINUX_BUILD.md) covers setup and package inspection.
 
 Use a Mac with Finder for the bilingual DMG layout. The dual build requires the `aarch64-apple-darwin` and `x86_64-apple-darwin` Rust targets and matching media tools. The Apple silicon build and mounted DMG layout were checked for 1.0.1. Those checks cover only that version and architecture.
 
