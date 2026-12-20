@@ -26,9 +26,9 @@ In **Decode**, read the verdict next to the filename, then expand **Inspection d
 | Suspicious change | The evidence is uncertain. Smooth gradients and near-equal brightness values can shift during quantization. Check a less processed copy. |
 | Modification detected | A change or geometric transformation was flagged. Look for cropping, overlays or reorientation. The label alone cannot determine intent. |
 
-The [details panel](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/src/components/DecodePanel.vue) shows **Suspicious regions** as a count when present. It does not display a map or side-by-side pictures. **Corrected codewords** counts error-correction work on the message. It tells you nothing about the number of edits.
+The [details panel](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/src/components/DecodePanel.vue) shows **Suspicious regions** as a count when present. It does not display a map or side-by-side pictures. **Corrected codewords** counts error-correction work on the message. It tells you nothing about the number of edits.
 
-The value labeled **Key-bound check code** is the [distance between the image fingerprints](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/crates/watermark-core/src/watermark.rs). Even a distance of zero can coexist with a geometry change or a flagged region. To check the file digest, use the [evidence manifest](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Evidence).
+The value labeled **Key-bound check code** is the [distance between the image fingerprints](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/crates/watermark-core/src/watermark.rs). Even a distance of zero can coexist with a geometry change or a flagged region. To check the file digest, use the [evidence manifest](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Evidence).
 
 ## Read the video timeline
 
@@ -43,7 +43,7 @@ Compare **Valid frames** (valid / actual) with **Declared total frames**. For cl
 
 These are illustrations. An unreadable frame alone cannot identify the edit. **Missing originals** already includes deletions and replacements. Do not add those counters a second time. A frame can retain its identity while its visual content changes.
 
-**Partially recovered** means text was found but the [whole clip check](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/src-tauri/src/video.rs) did not pass. For example, `4/4` valid frames with four declared frames can still have an order error. Conversely, all frame identities can authenticate while the visual verdict reports **Modification detected**. Check content-modified, uncertain and transformed frame counts separately.
+**Partially recovered** means text was found but the [whole clip check](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/src-tauri/src/video.rs) did not pass. For example, `4/4` valid frames with four declared frames can still have an order error. Conversely, all frame identities can authenticate while the visual verdict reports **Modification detected**. Check content-modified, uncertain and transformed frame counts separately.
 
 For older clips without frame identities, **Declared total frames** shows `-`. All remaining frames may authenticate, but the original order remains uncertain.
 

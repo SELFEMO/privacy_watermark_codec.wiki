@@ -2,7 +2,7 @@
 
 # Installation and removal
 
-This guide describes the `codex/desktop-v2.0.1` branch. Check the tag and **Assets** on [GitHub Releases](https://github.com/SELFEMO/privacy_watermark_codec/releases) or the version in the [live Homebrew Cask](https://github.com/SELFEMO/homebrew-tap/blob/main/Casks/privacy-watermark-codec.rb). Available versions and package formats may differ from those below.
+This guide covers v2.0.1 on [`main` at `86901e6`](https://github.com/SELFEMO/privacy_watermark_codec/tree/86901e685fb94a092e15d22718841ca5fa717fdc). Check the tag and **Assets** on [GitHub Releases](https://github.com/SELFEMO/privacy_watermark_codec/releases) or the version in the [live Homebrew Cask](https://github.com/SELFEMO/homebrew-tap/blob/main/Casks/privacy-watermark-codec.rb). Available versions and package formats may differ from those below.
 
 Choose an installer under **Assets** for the computer that will run the app. GitHub’s **Source code** archives can omit Git LFS binaries. To build this exact revision, see [Development and releases](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Development).
 
@@ -18,7 +18,7 @@ Choose an installer under **Assets** for the computer that will run the app. Git
 
 Open `privacy-watermark-codec-macos-arm64.dmg` or `privacy-watermark-codec-macos-x64.dmg`. Drag **Privacy Watermark Codec** to **Applications** in Finder. Wait for the copy, eject the image and launch the installed app. To remove a manual installation, quit and move that app to the Trash.
 
-This branch uses ad hoc signing without Apple Developer ID or notarization. For an unidentified developer warning, check the source and integrity before following [Apple’s instructions](https://support.apple.com/en-us/102445). If macOS reports damage, stop. Check the architecture, compare the DMG’s SHA-256 with that exact release asset and verify the installed app.
+The v2.0.1 build uses ad hoc signing without Apple Developer ID or notarization. For an unidentified developer warning, check the source and integrity before following [Apple’s instructions](https://support.apple.com/en-us/102445). If macOS reports damage, stop. Check the architecture, compare the DMG’s SHA-256 with that exact release asset and verify the installed app.
 
 ```sh
 codesign --verify --deep --strict --verbose=2 "/Applications/Privacy Watermark Codec.app"
@@ -30,7 +30,7 @@ Keep system protections enabled. A matching digest checks file integrity and can
 
 The app needs the WebView2 Runtime. Prebuilt installers require no Rust or MSVC toolchain. Both installer formats bundle FFmpeg for the selected architecture.
 
-- **NSIS** (`privacy-watermark-codec-windows-x64.exe` or `privacy-watermark-codec-windows-arm64.exe`) offers English and Simplified Chinese and installs for the current user. Check the destination. If it starts on `C:\`, the [installer hook](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/src-tauri/windows/installer-hooks.nsh) looks for the first available drive from D through Z. It registers image context-menu actions for encoding, decoding and scanning.
+- **NSIS** (`privacy-watermark-codec-windows-x64.exe` or `privacy-watermark-codec-windows-arm64.exe`) offers English and Simplified Chinese and installs for the current user. Check the destination. If it starts on `C:\`, the [installer hook](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/src-tauri/windows/installer-hooks.nsh) looks for the first available drive from D through Z. It registers image context-menu actions for encoding, decoding and scanning.
 - **MSI** (`privacy-watermark-codec-windows-x64.msi` or `privacy-watermark-codec-windows-arm64.msi`) uses the Simplified Chinese WiX installer. It omits those NSIS hooks. Choose NSIS if you need the image menu.
 
 After launch, open **Diagnostics**. **Platform** should read `windows_x64` for the x64 package or `windows_arm64` for ARM64. See [FFmpeg checks](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FAQ#video-and-ffmpeg) if the tools fail verification. Uninstall from **Settings → Apps → Installed apps**.
@@ -49,13 +49,15 @@ From the download folder, run the command for your distribution. These examples 
 - **Debian / Ubuntu** — `sudo apt install ./privacy-watermark-codec-linux-x64.deb`
 - **Fedora** — `sudo dnf install ./privacy-watermark-codec-linux-x64.rpm`
 
-Launch from the desktop menu as a regular user. Quit before removing the package with the same package manager. The [Linux installation and removal guide](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/LINUX_BUILD.md#installation-and-removal) shows how to read the package name from the downloaded file.
+Launch from the desktop menu as a regular user. Quit before removing the package with the same package manager. The [Linux installation and removal guide](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/LINUX_BUILD.md#installation-and-removal) shows how to read the package name from the downloaded file.
 
 **AppImage** is a portable option when available. Allow the file to run as a program in its properties, then open it from a regular desktop session. To remove it, quit and delete the file. The FFmpeg cache may remain in [user storage](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Privacy-and-Storage). For mount errors or stale icons, see [Linux troubleshooting](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FAQ#linux-desktop-and-appimage).
 
 ## Homebrew on macOS and Linux
 
-The [Cask template](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/.github/homebrew/privacy-watermark-codec.rb.in) selects a DMG on macOS and extracts the application from a DEB on Linux. Both platforms target ARM64 and x64. Linux needs `ar` and `tar` for extraction and the system GTK 3 and WebKitGTK 4.1 runtimes. Check the live Cask for the version, platform entries and SHA-256 digests it actually offers.
+The [v2.0.1 Cask template](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/.github/homebrew/privacy-watermark-codec.rb.in) selects a DMG on macOS and a DEB on Linux for ARM64 or x64. Homebrew installs the version published in the tap. Check the live Cask for available architectures and SHA-256 digests.
+
+On Linux, Homebrew uses `ar` and `tar` to extract the DEB. The app needs GTK 3 and WebKitGTK 4.1. The template keeps the tools under `usr/lib/Privacy Watermark Codec/vendor/ffmpeg/` inside the Cask staging directory. In **Diagnostics**, look for `linux_x64/` or `linux_arm64/` there, depending on the installed app.
 
 Run just the line for **install**, **upgrade** or **uninstall**, respectively. Use the same package manager for subsequent changes.
 

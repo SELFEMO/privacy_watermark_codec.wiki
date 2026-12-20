@@ -2,7 +2,7 @@
 
 # 快速开始
 
-本页按 `codex/desktop-v2.0.1` 分支的桌面界面编写。可用安装包见[安装与卸载](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Installation-zh-CN)。要从这一版的源码运行，请看[开发指南](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Development-zh-CN)。
+本页介绍 [`main` 分支提交 `86901e6`](https://github.com/SELFEMO/privacy_watermark_codec/tree/86901e685fb94a092e15d22718841ca5fa717fdc) 对应的 v2.0.1 桌面版。可用安装包见[安装与卸载](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Installation-zh-CN)。要从这一版的源码运行，请看[开发指南](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Development-zh-CN)。
 
 先用一张原尺寸照片 `harbor.jpg` 和一个可写的空文件夹试一次。目标是只凭成品和密钥读回交付编号。
 

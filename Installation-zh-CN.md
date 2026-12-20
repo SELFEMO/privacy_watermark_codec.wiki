@@ -2,7 +2,7 @@
 
 # 安装与卸载
 
-本页对应 `codex/desktop-v2.0.1` 分支。下载前，请核对 [GitHub Releases](https://github.com/SELFEMO/privacy_watermark_codec/releases) 的标签与 **Assets** 附件，或查看 [Homebrew Cask 当前配置](https://github.com/SELFEMO/homebrew-tap/blob/main/Casks/privacy-watermark-codec.rb) 中的版本。实际提供的版本和包格式可能与下文不同。
+本页对应 [`main` 分支提交 `86901e6`](https://github.com/SELFEMO/privacy_watermark_codec/tree/86901e685fb94a092e15d22718841ca5fa717fdc) 的 v2.0.1 源码。下载前，请核对 [GitHub Releases](https://github.com/SELFEMO/privacy_watermark_codec/releases) 的标签与 **Assets** 附件，或查看 [Homebrew Cask 当前配置](https://github.com/SELFEMO/homebrew-tap/blob/main/Casks/privacy-watermark-codec.rb) 中的版本。实际提供的版本和包格式可能与下文不同。
 
 按运行应用的电脑选择 **Assets** 下的安装包。GitHub 自动生成的 **Source code** 压缩包可能缺少 Git LFS 管理的二进制文件。如需构建本页对应的提交，请参阅[开发与发布](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Development-zh-CN)。
 
@@ -18,7 +18,7 @@
 
 打开 `privacy-watermark-codec-macos-arm64.dmg` 或 `privacy-watermark-codec-macos-x64.dmg`。在访达中将 **Privacy Watermark Codec** 拖到**应用程序**，复制完成后弹出镜像，再从“应用程序”启动。手动安装的应用可在退出后移到废纸篓。
 
-本分支采用临时签名（ad hoc），未配置 Apple Developer ID 签名或公证。如果系统无法验证开发者，先确认来源与文件完整性，再参阅 [Apple 的说明](https://support.apple.com/zh-cn/102445)。如果系统提示应用已损坏，请停止打开，检查处理器架构，将 DMG 的 SHA-256 与该版本对应附件的摘要比对，再验证已安装的应用。
+v2.0.1 构建采用临时签名（ad hoc），未配置 Apple Developer ID 签名或公证。如果系统无法验证开发者，先确认来源与文件完整性，再参阅 [Apple 的说明](https://support.apple.com/zh-cn/102445)。如果系统提示应用已损坏，请停止打开，检查处理器架构，将 DMG 的 SHA-256 与该版本对应附件的摘要比对，再验证已安装的应用。
 
 ```sh
 codesign --verify --deep --strict --verbose=2 "/Applications/Privacy Watermark Codec.app"
@@ -30,7 +30,7 @@ codesign --verify --deep --strict --verbose=2 "/Applications/Privacy Watermark C
 
 应用需要 WebView2 运行时。使用预编译安装包无需安装 Rust 或 MSVC。两种格式均内置与所选架构匹配的 FFmpeg。
 
-- **NSIS**（`privacy-watermark-codec-windows-x64.exe` 或 `privacy-watermark-codec-windows-arm64.exe`）可选英文或简体中文，为当前用户安装。请留意安装位置。如果路径位于 `C:\`，[安装脚本](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/src-tauri/windows/installer-hooks.nsh)会从 D 到 Z 依次寻找首个可用盘符。安装后可从图片右键菜单进入编码、解码和扫描。
+- **NSIS**（`privacy-watermark-codec-windows-x64.exe` 或 `privacy-watermark-codec-windows-arm64.exe`）可选英文或简体中文，为当前用户安装。请留意安装位置。如果路径位于 `C:\`，[安装脚本](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/src-tauri/windows/installer-hooks.nsh)会从 D 到 Z 依次寻找首个可用盘符。安装后可从图片右键菜单进入编码、解码和扫描。
 - **MSI**（`privacy-watermark-codec-windows-x64.msi` 或 `privacy-watermark-codec-windows-arm64.msi`）采用简体中文 WiX 安装程序，不执行上述 NSIS 脚本。需要图片右键菜单时请选择 NSIS。
 
 启动后打开**诊断**，查看**平台**。x64 安装包应显示 `windows_x64`，ARM64 安装包应显示 `windows_arm64`。校验失败时请按 [FFmpeg 排查步骤](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FAQ-zh-CN#视频与-ffmpeg)检查。卸载时打开**设置 → 应用 → 已安装的应用**。
@@ -49,13 +49,15 @@ codesign --verify --deep --strict --verbose=2 "/Applications/Privacy Watermark C
 - **Debian / Ubuntu** — `sudo apt install ./privacy-watermark-codec-linux-x64.deb`
 - **Fedora** — `sudo dnf install ./privacy-watermark-codec-linux-x64.rpm`
 
-安装后用普通账户从桌面菜单启动。卸载前先退出应用，再用原包管理器移除。可按 [Linux 安装与卸载指南](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/LINUX_BUILD.zh-CN.md#安装与卸载)从下载的文件查询包名。
+安装后用普通账户从桌面菜单启动。卸载前先退出应用，再用原包管理器移除。可按 [Linux 安装与卸载指南](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/LINUX_BUILD.zh-CN.md#安装与卸载)从下载的文件查询包名。
 
 **AppImage** 是可选的便携版。若有对应附件，在文件属性中允许作为程序执行，再用普通账户从桌面打开。退出后删除文件即可移除程序，FFmpeg 缓存仍可能留在[用户数据目录](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Privacy-and-Storage-zh-CN)。挂载失败或图标未更新时，请参阅 [Linux 常见问题](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FAQ-zh-CN#linux-桌面与-appimage)。
 
 ## macOS 和 Linux 上的 Homebrew
 
-[Cask 模板](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/.github/homebrew/privacy-watermark-codec.rb.in)在 macOS 上选择 DMG，在 Linux 上从 DEB 中提取应用，两个平台均面向 ARM64 和 x64。Linux 需要 `ar` 和 `tar` 解包，并依赖系统的 GTK 3 与 WebKitGTK 4.1 运行库。实际版本、平台和 SHA-256 摘要以当前 Cask 配置为准。
+[v2.0.1 Cask 模板](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/.github/homebrew/privacy-watermark-codec.rb.in)在 macOS 上选择 DMG，在 Linux 上选择 DEB，两个平台均支持 ARM64 和 x64。Homebrew 安装的是 Tap 已发布的版本，可用架构和 SHA-256 摘要以当前 Cask 配置为准。
+
+在 Linux 上，Homebrew 使用 `ar` 和 `tar` 解开 DEB。应用依赖系统的 GTK 3 和 WebKitGTK 4.1 运行库。模板会保留 Cask 解包目录内的 `usr/lib/Privacy Watermark Codec/vendor/ffmpeg/`。在**诊断**中，工具路径应指向该目录下与应用架构对应的 `linux_x64/` 或 `linux_arm64/`。
 
 下面三行依次用于**安装**、**升级**和**卸载**，按需执行一行。后续操作请沿用同一包管理器。
 

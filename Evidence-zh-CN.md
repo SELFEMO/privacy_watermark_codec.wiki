@@ -39,7 +39,7 @@
 
 ## 后端如何核验
 
-桌面界面没有清单核验表单。集成方可调用 [Tauri 命令 `verify_evidence_manifest_cmd`](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/src-tauri/src/commands.rs)，传入 `manifestPath` 和 `keyFile` 或 `customPassword`，另可通过 `selectedFilePath` 指定一个待比对的媒体文件。[核验结果](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/src-tauri/src/evidence.rs)需要分开看。
+桌面界面没有清单核验表单。集成方可调用 [Tauri 命令 `verify_evidence_manifest_cmd`](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/src-tauri/src/commands.rs)，传入 `manifestPath` 和 `keyFile` 或 `customPassword`，另可通过 `selectedFilePath` 指定一个待比对的媒体文件。[核验结果](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/src-tauri/src/evidence.rs)需要分开看。
 
 - `manifestStatus` 表示持钥核验结果，取值为 `ok` 或 `mismatch`。`status` 与它相同。密码核验使用清单中的派生参数。缺少这些信息的旧清单可能需要原密钥文件。
 - `selectedFileStatus` 返回 `matches_original`、`matches_output` 或 `mismatch`，匹配范围是清单中的**任意条目**。可用 `selectedFileSha256` 定位具体条目。未指定文件时返回 `not_checked`。清单核验失败时，不应采信文件匹配结果。

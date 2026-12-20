@@ -10,7 +10,7 @@
 2. **保护正文。** PBKDF2-HMAC-SHA256 根据秘密材料和盐值派生密钥，新密钥默认迭代 210,000 次。ChaCha20-Poly1305 加密载荷并生成认证标签。公开头携带盐值、原始尺寸、强度、载荷长度等信息。
 3. **分散写入。** BCH 通过冗余位纠正部分错误。交织将相邻区域的损失分散到多个码字中，降低一次裁剪抹掉完整码字的概率。丢失过多时仍可能无法恢复。
 4. **调整亮度。** 编码器在 8 × 8 像素块上做三级 Haar 离散小波变换（DWT），计算粗尺度下不同方向细节的差值。量化索引调制（QIM）为 0 和 1 各准备一组允许值，将差值推向目标集合。解码时判断观测值更接近哪一组。
-5. **检查成品。** 图片的 RGB PSNR 必须严格高于 40 dB，详见[画质门槛](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Parameters-zh-CN)。新编码的视频还会在每帧中写入片段标识、帧位置与总帧数。应用会[回读封装后的成品](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/src-tauri/src/video.rs)，逐帧核对时间、正文认证、帧身份与画质。最低一帧的 PSNR 也必须高于 40 dB。
+5. **检查成品。** 图片的 RGB PSNR 必须严格高于 40 dB，详见[画质门槛](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Parameters-zh-CN)。新编码的视频还会在每帧中写入片段标识、帧位置与总帧数。应用会[回读封装后的成品](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/src-tauri/src/video.rs)，逐帧核对时间、正文认证、帧身份与画质。最低一帧的 PSNR 也必须高于 40 dB。
 
 ## 恢复时如何做出判断
 
@@ -22,7 +22,7 @@
 
 桌面编码器使用交织 Haar 配置（2）。新成品建议使用当前版本读取。早期一级 Haar（0）、金字塔（1）和历史 DCT 文件仍可用原凭据解码，无需手动选择格式。旧软件可能读不出新成品。实验性导频同步（3）在桌面编码中未启用，原因见[恢复能力与边界](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Robustness-zh-CN)。
 
-代码入口见 [Rust 水印核心](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/crates/watermark-core/src/watermark.rs)和[项目结构说明](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/PROJECT_OVERVIEW.md)。
+代码入口见 [Rust 水印核心](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/crates/watermark-core/src/watermark.rs)和[项目结构说明](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/PROJECT_OVERVIEW.md)。
 
 ---
 

@@ -8,9 +8,9 @@ Add an encrypted note to a photo or video, read it back with a key or password, 
 
 **[Quick start](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Getting-Started) · [快速开始](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Getting-Started-zh-CN)**　|　[Install](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Installation) · [安装](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Installation-zh-CN)　|　[Troubleshooting](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FAQ) · [常见问题](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FAQ-zh-CN)
 
-> **v2.0.1** · This guide follows [revision `08f299e`](https://github.com/SELFEMO/privacy_watermark_codec/tree/08f299e664242e516c166a8a89eb8cdde358ad1b) on `codex/desktop-v2.0.1`. The [download center](https://selfemo.github.io/privacy_watermark_codec/?lang=en#download) lists installers from the latest stable release. Check the tag before downloading. If you need this exact revision, [build it from source](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Development).
+> **v2.0.1** · This guide covers [commit `86901e6`](https://github.com/SELFEMO/privacy_watermark_codec/commit/86901e685fb94a092e15d22718841ca5fa717fdc) on `main`. The [download center](https://selfemo.github.io/privacy_watermark_codec/?lang=en#download) lists installers from the latest stable release. Check the tag before downloading. If you need this exact revision, [build it from source](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Development).
 >
-> 本手册对应 `codex/desktop-v2.0.1` 分支的[提交 `08f299e`](https://github.com/SELFEMO/privacy_watermark_codec/tree/08f299e664242e516c166a8a89eb8cdde358ad1b)。[下载中心](https://selfemo.github.io/privacy_watermark_codec/?lang=zh-CN#download)列出最新正式版的安装包，下载前请核对版本标签。需要与手册完全一致的版本时，请[从源码构建](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Development-zh-CN)。
+> 本手册对应 `main` 分支的[提交 `86901e6`](https://github.com/SELFEMO/privacy_watermark_codec/commit/86901e685fb94a092e15d22718841ca5fa717fdc)。[下载中心](https://selfemo.github.io/privacy_watermark_codec/?lang=zh-CN#download)列出最新正式版的安装包，下载前请核对版本标签。需要与手册完全一致的版本时，请[从源码构建](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Development-zh-CN)。
 
 ## Choose a task · 选择操作
 
@@ -40,4 +40,4 @@ Add an encrypted note to a photo or video, read it back with a key or password, 
 
 ---
 
-[Website · 官网](https://selfemo.github.io/privacy_watermark_codec/)　·　[Source · 源码](https://github.com/SELFEMO/privacy_watermark_codec/tree/08f299e664242e516c166a8a89eb8cdde358ad1b)　·　[Releases · 下载](https://github.com/SELFEMO/privacy_watermark_codec/releases)　·　[Issues · 反馈](https://github.com/SELFEMO/privacy_watermark_codec/issues)
+[Website · 官网](https://selfemo.github.io/privacy_watermark_codec/)　·　[Source · 源码](https://github.com/SELFEMO/privacy_watermark_codec/tree/86901e685fb94a092e15d22718841ca5fa717fdc)　·　[Releases · 下载](https://github.com/SELFEMO/privacy_watermark_codec/releases)　·　[Issues · 反馈](https://github.com/SELFEMO/privacy_watermark_codec/issues)

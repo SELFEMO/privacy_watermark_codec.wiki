@@ -16,7 +16,7 @@ Media processing, password derivation and recovery run locally. Downloads, Homeb
 
 ## Find encoded files
 
-After one successful encode, choose **Open output folder** in the results. [Output placement](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/src-tauri/src/commands.rs) depends on the key mode. The names below are examples. A suffix may be added to avoid collisions.
+After one successful encode, choose **Open output folder** in the results. [Output placement](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/src-tauri/src/commands.rs) depends on the key mode. The names below are examples. A suffix may be added to avoid collisions.
 
 | Key mode | Folder opened | Files to protect |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ After one successful encode, choose **Open output folder** in the results. [Outp
 
 ## Find runtime data
 
-The [storage code](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/src-tauri/src/storage.rs) first tries `PrivacyWatermarkCodecData/` beside the executable. If it cannot write there, it uses `privacy-watermark-codec/PrivacyWatermarkCodecData/` under the user data base below. This is common for system-wide Linux installs. The output directory you selected is independent of this location.
+The [storage code](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/src-tauri/src/storage.rs) first tries `PrivacyWatermarkCodecData/` beside the executable. If it cannot write there, it uses `privacy-watermark-codec/PrivacyWatermarkCodecData/` under the user data base below. This is common for system-wide Linux installs. The output directory you selected is independent of this location.
 
 | Platform | User data base |
 | --- | --- |
@@ -38,13 +38,13 @@ The [storage code](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f29
 
 - `webview-data/` is the configured WebView data directory. The interface stores language and zoom preferences locally.
 - `work/` holds temporary video workspaces that may contain extracted frames.
-- `ffmpeg-cache/<platform>/` holds tools restored from Linux AppImage `.pwcbin` resources. Opening Diagnostics can create this cache. The [runtime](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/src-tauri/src/ffmpeg.rs) reuses copies matching the manifest SHA-256, restores missing or changed copies and checks the tools before video processing.
+- `ffmpeg-cache/<platform>/` holds tools restored from Linux AppImage `.pwcbin` resources. Opening Diagnostics can create this cache. The [runtime](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/src-tauri/src/ffmpeg.rs) reuses copies matching the manifest SHA-256, restores missing or changed copies and checks the tools before video processing.
 
 ### Why does AppImage show a cache path?
 
 On a read-only AppImage mount, an x64 build normally runs the restored tools from `~/.local/share/privacy-watermark-codec/PrivacyWatermarkCodecData/ffmpeg-cache/linux_x64/`. If you set `XDG_DATA_HOME`, that directory replaces `~/.local/share`. ARM64 uses `linux_arm64`. An extracted, writable copy may store its data beside the executable.
 
-The [GTK and packaging caches](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/LINUX_BUILD.md#gtk-and-build-caches) under `target/.tauri/` belong to the build machine. Clearing them does not clear the installed app’s FFmpeg cache.
+The [GTK and packaging caches](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/LINUX_BUILD.md#gtk-and-build-caches) under `target/.tauri/` belong to the build machine. Clearing them does not clear the installed app’s FFmpeg cache.
 
 ## After cancellation, interruption or removal
 
@@ -52,7 +52,7 @@ Wait for the task to stop. Completed files remain on disk. The app normally atte
 
 On macOS the red button and Command-W hide the window while tasks keep running. Use the app menu or Command-Q to quit. During a task, **Cancel Task and Quit** waits for cleanup. The Dock’s Quit action bypasses this confirmation. Save any results you need before quitting.
 
-Quit before inspecting leftovers. Preserve originals, completed files, keys and manifests before removing temporary data. The [NSIS uninstaller](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/src-tauri/windows/installer-hooks.nsh) deletes `PrivacyWatermarkCodecData/` under the installation directory. Check user storage and the selected output folder separately.
+Quit before inspecting leftovers. Preserve originals, completed files, keys and manifests before removing temporary data. The [NSIS uninstaller](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/src-tauri/windows/installer-hooks.nsh) deletes `PrivacyWatermarkCodecData/` under the installation directory. Check user storage and the selected output folder separately.
 
 ---
 

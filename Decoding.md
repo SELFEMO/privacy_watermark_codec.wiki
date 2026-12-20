@@ -9,7 +9,9 @@ In **Decode**, use the marked copy and its matching credential. You can leave th
 1. Click **Choose watermarked media** or drop a folder. Select PNG, JPG, JPEG, WebP, MP4, MOV, MKV, AVI or WebM. Images need at least 128 pixels per side and at most 96,000,000 pixels total. See [Encode videos](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Video-Encoding) for the video tools and total pixel limit.
 2. Selections and drops append files and skip duplicate paths. Expand **Current import** to remove entries or clear the list. When it includes video, **Advanced settings** offers **Video decode parallelism** from 1 to 8, initially 1.
 3. Use **Choose key files** to add a shared key or several independent keys, or enter the original Mode C password. Typing a password clears the key list. Adding a key clears the password. For key import errors, see [Keys and passwords](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Key-Management).
-4. Select **Decode and inspect**. Each completed file appears in its input position under **Inspection result**, with 50 entries per page. **Cancel task** preserves results already shown. Starting a fresh batch resets this list.
+4. Select **Decode and inspect**. Each completed file appears in its input position under **Inspection result**, with 50 entries per page. Starting a fresh batch resets this list.
+
+If you select **Cancel task**, the status changes to **Task cancelled** when processing stops. Completed results stay in the list. An image or video interrupted by [cancellation](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/src-tauri/src/commands.rs#L976-L1016) adds no failure to the count. Cancelling a **Deep recovery** retry keeps the file’s previous result.
 
 ## Read the findings
 

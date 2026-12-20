@@ -10,7 +10,7 @@ In **Decode**, select the watermarked file and its matching `.key` file or Mode 
 2. **Protect the message.** PBKDF2-HMAC-SHA256 derives key material from a secret and salt. New keys use 210,000 iterations. ChaCha20-Poly1305 encrypts the payload and supplies an authentication tag. The public header carries information such as the salt, dimensions, strength and payload length.
 3. **Spread the bits.** BCH adds redundant bits for error correction. Interleaving spreads neighboring losses across codewords so a crop is less likely to erase a whole codeword. It cannot recreate unlimited lost data.
 4. **Modify luminance.** The encoder processes 8 × 8 blocks with a three-level Haar discrete wavelet transform (DWT). It measures a difference between directional details at a coarse scale. Quantization index modulation (QIM) moves this value toward one of two sets of allowed values, one set for each bit. The decoder estimates which set is closer.
-5. **Check the result.** Images must pass the RGB [quality gate](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Parameters) of strictly more than 40 dB PSNR. Each new video frame also carries a clip identifier, position and total frame count. The app [reads back the finished clip](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/src-tauri/src/video.rs) to check frame timing, authenticated text, frame identity and quality. Even the lowest frame PSNR must exceed 40 dB.
+5. **Check the result.** Images must pass the RGB [quality gate](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Parameters) of strictly more than 40 dB PSNR. Each new video frame also carries a clip identifier, position and total frame count. The app [reads back the finished clip](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/src-tauri/src/video.rs) to check frame timing, authenticated text, frame identity and quality. Even the lowest frame PSNR must exceed 40 dB.
 
 ## How recovery decides
 
@@ -22,7 +22,7 @@ The decoder first tries the observed orientation. An 8 × 8 block grid has 64 po
 
 The desktop encoder writes the interleaved Haar profile (2). Use the current reader for new outputs. It also reads earlier single-level Haar (0), pyramid (1) and historical DCT files with their existing credentials. No manual format selection is needed. Older apps may miss new watermarks. Experimental pilot synchronization (3) is disabled in the desktop encoder. See [Recovery limits](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Robustness) for the evidence behind that choice.
 
-For implementation details, see the [Rust watermark core](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/crates/watermark-core/src/watermark.rs) and [architecture notes](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/PROJECT_OVERVIEW.md).
+For implementation details, see the [Rust watermark core](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/crates/watermark-core/src/watermark.rs) and [architecture notes](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/PROJECT_OVERVIEW.md).
 
 ---
 

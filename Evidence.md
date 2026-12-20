@@ -39,7 +39,7 @@ A mismatch can result from changing metadata alone. For visual differences use [
 
 ## What the backend verifies
 
-The desktop interface has no manifest verification form. Integrations can call the [Tauri command `verify_evidence_manifest_cmd`](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/src-tauri/src/commands.rs) with `manifestPath`, either `keyFile` or `customPassword`, and optionally `selectedFilePath` for one media file. Read the [verification results](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/src-tauri/src/evidence.rs) separately.
+The desktop interface has no manifest verification form. Integrations can call the [Tauri command `verify_evidence_manifest_cmd`](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/src-tauri/src/commands.rs) with `manifestPath`, either `keyFile` or `customPassword`, and optionally `selectedFilePath` for one media file. Read the [verification results](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/src-tauri/src/evidence.rs) separately.
 
 - `manifestStatus` reports `ok` or `mismatch` for the key-bound check. `status` repeats that result. Password verification uses the stored derivation settings. Older records missing these settings may require the original key file.
 - `selectedFileStatus` reports `matches_original`, `matches_output` or `mismatch` against **any entry** in the manifest. Use `selectedFileSha256` to locate the exact entry. Omitting the file returns `not_checked`. A manifest mismatch makes the file comparison unreliable.
