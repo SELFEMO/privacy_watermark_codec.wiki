@@ -1,24 +1,63 @@
-[Home](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  **English**  ·  [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Installation-zh-CN)
+[Home](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  **English**  ·  [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Installation-zh-CN)  ·  v2.0.1
 
 # Installation and removal
 
-Open [GitHub Releases](https://github.com/SELFEMO/privacy_watermark_codec/releases) and expand **Assets** on the version you want. Pick an installer by operating system and processor. The source archives contain development files. Asset names below describe the build conventions for 1.0.3. Availability depends on what the maintainer attached.
+This guide describes the `codex/desktop-v2.0.1` branch. Check the tag and **Assets** on [GitHub Releases](https://github.com/SELFEMO/privacy_watermark_codec/releases) or the version in the [live Homebrew Cask](https://github.com/SELFEMO/homebrew-tap/blob/main/Casks/privacy-watermark-codec.rb). Available versions and package formats may differ from those below.
 
-| Platform | Choose | Where to check |
+Choose an installer under **Assets** for the computer that will run the app. GitHub’s **Source code** archives can omit Git LFS binaries. To build this exact revision, see [Development and releases](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Development).
+
+| System | Where to check | Choose |
 | --- | --- | --- |
-| macOS | `arm64` for Apple silicon, `x64` for Intel | Apple menu → About This Mac |
-| Windows | `x64` or `arm64` | Settings → System → About → System type |
-| Linux | `x64` for `x86_64`, `arm64` for `aarch64` | `uname -m` |
+| macOS | Apple menu → About This Mac | `arm64` for Apple silicon, `x64` for Intel |
+| Windows | Settings → System → About → System type | `x64` for x64-based PCs, `arm64` for ARM64 |
+| Linux | `uname -m` | `x64` for `x86_64`, `arm64` for `aarch64` |
+
+**Before upgrading or removing**, quit the app and back up media, keys and manifests outside the installation directory. The Windows NSIS uninstaller deletes its local `PrivacyWatermarkCodecData` folder. See [Privacy and storage](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Privacy-and-Storage).
 
 ## macOS
 
-Open `privacy-watermark-codec-macos-arm64.dmg` or its `x64` counterpart. Drag **Privacy Watermark Codec** onto **Applications**. Wait for the copy, eject the image and launch the copy in Applications. If you receive a standalone `.app`, copy it to Applications first.
+Open `privacy-watermark-codec-macos-arm64.dmg` or `privacy-watermark-codec-macos-x64.dmg`. Drag **Privacy Watermark Codec** to **Applications** in Finder. Wait for the copy, eject the image and launch the installed app. To remove a manual installation, quit and move that app to the Trash.
 
-The 1.0.3 build process has no configured Developer ID signing or notarization. macOS may block first launch, including after Homebrew installation. Check the source and [Apple's guidance](https://support.apple.com/en-us/102445). Leave system protections enabled.
+This branch uses ad hoc signing without Apple Developer ID or notarization. For an unidentified developer warning, check the source and integrity before following [Apple’s instructions](https://support.apple.com/en-us/102445). If macOS reports damage, stop. Check the architecture, compare the DMG’s SHA-256 with that exact release asset and verify the installed app.
 
-### Homebrew option
+```sh
+codesign --verify --deep --strict --verbose=2 "/Applications/Privacy Watermark Codec.app"
+```
 
-Use these commands only once [the tap](https://github.com/SELFEMO/homebrew-tap) contains `Casks/privacy-watermark-codec.rb` for a published release. The workflow alone does not establish availability. Use one installation method per Mac.
+Keep system protections enabled. A matching digest checks file integrity and cannot identify the publisher.
+
+## Windows
+
+The app needs the WebView2 Runtime. Prebuilt installers require no Rust or MSVC toolchain. Both installer formats bundle FFmpeg for the selected architecture.
+
+- **NSIS** (`privacy-watermark-codec-windows-x64.exe` or `privacy-watermark-codec-windows-arm64.exe`) offers English and Simplified Chinese and installs for the current user. Check the destination. If it starts on `C:\`, the [installer hook](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/src-tauri/windows/installer-hooks.nsh) looks for the first available drive from D through Z. It registers image context-menu actions for encoding, decoding and scanning.
+- **MSI** (`privacy-watermark-codec-windows-x64.msi` or `privacy-watermark-codec-windows-arm64.msi`) uses the Simplified Chinese WiX installer. It omits those NSIS hooks. Choose NSIS if you need the image menu.
+
+After launch, open **Diagnostics**. **Platform** should read `windows_x64` for the x64 package or `windows_arm64` for ARM64. See [FFmpeg checks](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FAQ#video-and-ffmpeg) if the tools fail verification. Uninstall from **Settings → Apps → Installed apps**.
+
+## Linux
+
+Choose a DEB or RPM for your distribution and CPU. Check that GTK 3 and WebKitGTK 4.1 are available. Older glibc or WebKitGTK versions may prevent launch.
+
+| CPU | Debian / Ubuntu | Fedora |
+| --- | --- | --- |
+| x86_64 | `privacy-watermark-codec-linux-x64.deb` | `privacy-watermark-codec-linux-x64.rpm` |
+| aarch64 | `privacy-watermark-codec-linux-arm64.deb` | `privacy-watermark-codec-linux-arm64.rpm` |
+
+From the download folder, run the command for your distribution. These examples use x64. Replace `x64` with `arm64` on ARM64.
+
+- **Debian / Ubuntu** — `sudo apt install ./privacy-watermark-codec-linux-x64.deb`
+- **Fedora** — `sudo dnf install ./privacy-watermark-codec-linux-x64.rpm`
+
+Launch from the desktop menu as a regular user. Quit before removing the package with the same package manager. The [Linux installation and removal guide](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/LINUX_BUILD.md#installation-and-removal) shows how to read the package name from the downloaded file.
+
+**AppImage** is a portable option when available. Allow the file to run as a program in its properties, then open it from a regular desktop session. To remove it, quit and delete the file. The FFmpeg cache may remain in [user storage](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Privacy-and-Storage). For mount errors or stale icons, see [Linux troubleshooting](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FAQ#linux-desktop-and-appimage).
+
+## Homebrew on macOS and Linux
+
+The [Cask template](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/.github/homebrew/privacy-watermark-codec.rb.in) selects a DMG on macOS and extracts the application from a DEB on Linux. Both platforms target ARM64 and x64. Linux needs `ar` and `tar` for extraction and the system GTK 3 and WebKitGTK 4.1 runtimes. Check the live Cask for the version, platform entries and SHA-256 digests it actually offers.
+
+Run just the line for **install**, **upgrade** or **uninstall**, respectively. Use the same package manager for subsequent changes.
 
 ```sh
 brew install --cask selfemo/tap/privacy-watermark-codec
@@ -26,24 +65,7 @@ brew upgrade --cask selfemo/tap/privacy-watermark-codec
 brew uninstall --cask selfemo/tap/privacy-watermark-codec
 ```
 
-Run only the line for the action you want. The Cask selects the processor-specific DMG and Homebrew checks its SHA-256. To remove a manual installation, quit the app and move its copy in Applications to the Trash.
-
-## Windows
-
-Open the downloaded NSIS `.exe` for your processor. Select the installer language and follow the prompts for your account. The NSIS installer adds image context-menu actions. If a release provides an MSI, choose one installer format. Remove the app from **Settings → Apps → Installed apps**.
-
-## Linux
-
-Use `uname -m` to select the matching installer from the release assets.
-
-| CPU | Debian / Ubuntu | Fedora |
-| --- | --- | --- |
-| x86_64 | `privacy-watermark-codec-linux-x64.deb` | `privacy-watermark-codec-linux-x64.rpm` |
-| aarch64 | `privacy-watermark-codec-linux-arm64.deb` | `privacy-watermark-codec-linux-arm64.rpm` |
-
-Open a DEB or RPM with your distribution's package manager and use that manager to remove it. For AppImage, allow the file to run as a program in its properties and open it. Quit the app before removing the AppImage file.
-
-**Before upgrading or removing**, back up media, keys and manifests, especially anything beside the executable. See [Privacy and storage](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Privacy-and-Storage). After installation, try [Quick start](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Getting-Started) and check **FFmpeg info** before processing video.
+If prompted for trust, review the Cask before running `brew trust --cask selfemo/tap/privacy-watermark-codec`. After installation, try [Quick start](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Getting-Started) and open **Diagnostics** beside the language switcher before processing video.
 
 ---
 

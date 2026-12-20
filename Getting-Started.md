@@ -1,17 +1,17 @@
-[Home](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  **English**  ·  [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Getting-Started-zh-CN)
+[Home](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  **English**  ·  [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Getting-Started-zh-CN)  ·  v2.0.1
 
 # Quick start
 
-Try a round trip with a copy of one photograph before you process a collection. The goal is to recover a short reference from the finished image using only the image and its key.
+This guide follows the desktop app on `codex/desktop-v2.0.1`. See [Installation](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Installation) for available packages or [Development](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Development) to run this version from source.
 
-**You need** the [desktop app](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Installation), a full-resolution photo named `harbor.jpg` and a writable output folder. Use a photograph with some detail. A tiny logo may not have room for the message.
+Start with one full-resolution photograph named `harbor.jpg` and a writable empty folder. The goal is to read back a delivery reference using only the marked copy and its key.
 
 ## 1. Mark the photograph
 
-1. Open **Encode**. Drop `harbor.jpg` on **Choose images or videos**. Select an empty folder under **Choose output folder**.
-2. Enter `Studio North / Harbor / Proof 07` in **Watermark text**. This is the message you want to read later.
+1. Open **Encode**. If files are already selected, expand **Current import** and click **Clear import**. Drop the photo on **Choose images or videos**.
+2. Drop the empty folder on **Choose output folder**. Enter `Studio North / Harbor / Proof 07` in **Watermark text**.
 3. Keep **Mode A · Independent key** and the default strength of **8**. Select **Start encoding**.
-4. Check the result for this file. With a fresh output folder, expect this layout.
+4. When encoding finishes, select **Open output folder**. Open `harbor_watermarked/` inside the folder you chose.
 
 ```text
 harbor_watermarked/
@@ -20,19 +20,19 @@ harbor_watermarked/
 └── harbor_evidence_manifest.json
 ```
 
-The PNG is the delivery copy. The key lets you read the message. The manifest records the file digests. Keep the original photo as well.
+The PNG is the delivery copy. The key lets you read the message. The evidence manifest records file digests. Archive all three and keep the original separately.
 
 ## 2. Read it back
 
-Open **Decode**, add `harbor_watermarked.png`, choose `harbor.key` and select **Decode and inspect**. Compare the recovered text with the reference above. You do not need to supply `harbor.jpg` for decoding.
+In **Decode**, drop `harbor_watermarked.png` on **Choose watermarked media** and `harbor.key` on **Choose key files**. Select **Decode and inspect**. You can leave the original and manifest in the archive. Compare the recovered text with the reference above.
 
-Open **Inspection details** and read the content verdict separately. A readable note can survive an edit. See [Interpret changes](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Tamper-Detection).
+Read the integrity label beside the filename. Expand **Inspection details** to see the key-bound check code and corrected codeword count. A readable message can survive edits. See [Interpret changes](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Tamper-Detection).
 
-## 3. Decide what to send
+## 3. Deliver the copy
 
-Send just the PNG to someone who only needs to view it. To let a recipient read the note, deliver the key through a separate trusted channel. Keep an unchanged copy of the output before a chat service or editor recompresses it.
+Send just the PNG to someone who only needs to view it. To authorize a recipient to read the note, send the key through a separate trusted channel. Keep an unchanged copy before a chat service or editor recompresses it.
 
-**If the first attempt fails**, confirm that you selected the output PNG and its matching key. For a capacity error, try a larger source or a shorter note. If all you have is a received image, start with [Scan unknown images](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Scanning).
+If the first attempt fails, check that the PNG and key came from the same subfolder. For a capacity error, shorten the message or use a larger source. If you only have the image, start with [Scan unknown images](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Scanning).
 
 ---
 

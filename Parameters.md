@@ -1,35 +1,39 @@
-[Home](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  **English**  ·  [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Parameters-zh-CN)
+[Home](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  **English**  ·  [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Parameters-zh-CN)  ·  v2.0.1
 
 # Strength, quality and speed
 
-Start with a short identifier and the defaults. Save one reference output, then change a single control at a time. Strength changes the pixels. Parallelism changes how much work the computer attempts at once.
+Start with a short identifier and the defaults. Save one reference output and change one setting at a time. Strength affects pixels. Parallelism controls how many frames the computer processes at once.
 
-| Setting | Default | Range | Where it matters |
+| Setting | Initial value | Range | Where it matters |
 | --- | --- | --- | --- |
-| Embedding strength | 8 | 3–20 in steps of 1 | **Encode → Advanced settings** |
-| Video encode parallelism | 1 | 1–8 | Frame embedding after extraction |
-| Video decode parallelism | 1 | 1–8 | Local frame inspection, independent of the sender |
-| Recovery search | Standard | 10 s standard, 60 s deep | Eligible failed results in **Decode** |
+| Watermark text | Empty | Up to 800 Unicode scalar values, including at least one non-whitespace character | **Encode → Content and key**, shared by the whole batch |
+| Key mode | A · Independent key | A, B, C | Mode C requires at least 12 Unicode scalar values and starts with **Write .key file** checked |
+| Embedding strength | 8 | 3–20 in steps of 1 | **Encode → Advanced settings**, images and video |
+| Video encode parallelism | 1 | 1–8 in steps of 1 | **Encode → Advanced settings**, embedding after extraction |
+| Video decode parallelism | 1 | 1–8 in steps of 1 | **Decode → Advanced settings**, local frame inspection |
+| Geometry recovery | Standard | Up to 10 s standard or 60 s deep | **Deep recovery** button on eligible failures |
 
-The video sliders appear when the corresponding input includes video. Start at 1 on a laptop. If the disk is keeping up and the CPU is underused, try 2. Lower it if the machine begins swapping or competing for disk access. The runtime may use fewer workers than requested.
+The fields count Unicode scalar values. For example, `水` and `🌊` each count as one. A combined emoji can count as several. The text field truncates input after 800. Actual media capacity may be lower.
 
-## Read the quality gate
+Video sliders appear when the corresponding input list contains a clip. Available CPUs cap parallelism, which stays local to the device. Start at 1. If the disk keeps up and the CPU has capacity, try 2. Lower the setting if paging or disk contention increases. Recovery limits do not cover all file access, extraction and initial inspection. Eligible failed frames share one recovery budget per clip.
 
-RGB PSNR compares the original pixels with the marked pixels. For 8-bit RGB, MSE is the mean squared difference across all red, green and blue samples.
+## Read the quality threshold
+
+For 8-bit RGB images, MSE is the mean squared difference between source and output across all red, green and blue samples.
 
 $$
 \mathrm{PSNR}=10\log_{10}\left(\frac{255^2}{\mathrm{MSE}}\right)\ \mathrm{dB}
 $$
 
-The unrounded value must be **strictly greater than 40 dB**. A displayed 40.00 dB can hide rounding. For video the lowest frame value decides the outcome. PSNR measures the embedding change, not recovery probability or proof of ownership.
+The unrounded value must be **strictly greater than 40 dB**. A passing value may round to 40.00 dB. For video, the worst frame read back from the finished clip determines the outcome. PSNR measures pixel change. It cannot predict recovery probability or establish ownership.
 
-On a quality failure the encoder can retry in steps of 1 down to 3 for images or 4 for video frames. A video setting of 3 stays at 3. Increasing strength can help a signal survive compression but uses more of the quality budget.
+If embedding fails its quality check, the encoder retries in steps of 1 down to **3 for images** or **4 for video frames**. A video setting of 3 stays at 3. Greater strength may improve resistance to compression while increasing pixel changes.
 
-## Capacity or quality?
+## Choose an adjustment
 
-- **Insufficient capacity** means the protected payload does not fit. Try a short job number in place of a paragraph. UTF-8 byte counts vary and the payload also contains authentication and correction data. A fixed character allowance would be misleading.
-- **Low PSNR** means the visual change is too large. Lower the requested strength, shorten the message or choose another source.
-- **Slow video inspection** calls for a local parallelism adjustment. Changing the sender's strength cannot speed up an existing clip.
+- **Insufficient capacity** calls for a shorter identifier or a larger original. Messages of equal length can occupy different numbers of UTF-8 bytes. Authentication and error correction also take space.
+- **Low PSNR** calls for lower strength, a shorter message or different media.
+- **Slow video inspection** can benefit from changing local decode parallelism. You can use the existing clip.
 
 ---
 

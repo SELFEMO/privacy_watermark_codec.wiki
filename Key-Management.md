@@ -1,4 +1,4 @@
-[Home](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  **English**  ·  [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Key-Management-zh-CN)
+[Home](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  **English**  ·  [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Key-Management-zh-CN)  ·  v2.0.1
 
 # Keys and passwords
 
@@ -21,13 +21,19 @@ flowchart TD
 | B · Shared | One team managing one archive | One `shared.key` in `watermarked_batch_…` opens that batch. A new batch generates another key even if the filename repeats. |
 | C · Custom | Two parties with a secure way to share a password | The `custom_batch_…` folder contains `custom.key` only if **Write .key file** is enabled. Either the matching key or the password can be used. |
 
-## Hand over a password-protected copy
+## Decide whether to write a key file
 
-Choose **Mode C**, enter a unique password of at least **12 characters**, and decide whether to export a key. Turn off **Write .key file** if the password should be the only credential. Deliver the media, then send the exact password separately. In **Decode**, enter it with the key selection empty.
+Modes A and B require a key file and keep **Write .key file** checked. Mode C makes it optional and starts with the box checked. For password-only access, clear the box under **Parameters and run**.
 
-## Recover the right pairing
+Select **Mode C · Custom password** and use at least **12 Unicode scalar values**. Preserve capitalization and spaces. Each batch gets a fresh random salt. Two batches encoded with the same password still have different, noninterchangeable `custom.key` files. Deliver the media, then send the exact password through a separate trusted channel.
 
-Select multiple independent keys together. The decoder uses the public salt in each watermark to find a matching key rather than relying on alphabetical order. Authentication still has to pass. A renamed key may work, while a different `shared.key` with the same name will fail.
+## Pair credentials in Decode
+
+1. Under **Decode → Choose key files**, select or drop one or more `.key` or `.json` key files. Choose files directly. The key area skips duplicate paths and does not search folders recursively.
+2. Expand **Current import** in the key area. Use **×** to remove one entry or **Clear all keys** to start over. Typing a Mode C password clears the key list. Adding a key clears the password.
+3. Supply independent keys in any order. The app matches the public salt in each header and then authenticates the message. A renamed original key can work. Another batch's `shared.key` cannot substitute for it.
+
+If the app cannot read a key file, check the file named in the error. It loads all keys before processing media. A damaged file or an evidence manifest selected as a JSON key can block the entire batch. Remove that entry and start again. If only certain files fail authentication, check their batch credentials.
 
 Keep credentials in protected storage, indexed by job and batch. Never post them in an issue. If every valid credential is lost, the manifest and public salt cannot restore the note. To change access for future deliveries, encode from the originals with fresh credentials. Previously distributed copies and keys stay usable.
 

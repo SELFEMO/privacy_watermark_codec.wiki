@@ -1,4 +1,4 @@
-[Home](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  **English**  ·  [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Tamper-Detection-zh-CN)
+[Home](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  **English**  ·  [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Tamper-Detection-zh-CN)  ·  v2.0.1
 
 # Interpret changes
 
@@ -12,13 +12,13 @@ flowchart TD
   D --> E["Review fingerprint and alignment"]
   E --> F{"Video?"}
   F -->|Yes| G["Review coverage and timeline ranges"]
-  F -->|No| H["Compare suspicious regions with the original"]
+  F -->|No| H["Compare the received picture with the original in an image viewer"]
   A --> I["Compare SHA-256 with a trusted manifest if available"]
 ```
 
 ## Read the image verdict
 
-Open **Inspection details** on the result. Review the original and inspected copy side by side. If registration reports a rotation or mirror, align the views before examining the indicated regions.
+In **Decode**, read the verdict next to the filename, then expand **Inspection details**. If **Sync registration** reports a rotation, mirror or shear, take that into account when comparing the source and received copy in an external image viewer.
 
 | Label | How to use it |
 | --- | --- |
@@ -26,11 +26,13 @@ Open **Inspection details** on the result. Review the original and inspected cop
 | Suspicious change | The evidence is uncertain. Smooth gradients and near-equal brightness values can shift during quantization. Check a less processed copy. |
 | Modification detected | A change or geometric transformation was flagged. Look for cropping, overlays or reorientation. The label alone cannot determine intent. |
 
-**Corrected codewords** counts error-correction work on the message. It does not count edited regions. A suspicious region points to an area to inspect, not a pixel-accurate mask of an edit.
+The [details panel](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/src/components/DecodePanel.vue) shows **Suspicious regions** as a count when present. It does not display a map or side-by-side pictures. **Corrected codewords** counts error-correction work on the message. It tells you nothing about the number of edits.
+
+The value labeled **Key-bound check code** is the [distance between the image fingerprints](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/crates/watermark-core/src/watermark.rs). Even a distance of zero can coexist with a geometry change or a flagged region. To check the file digest, use the [evidence manifest](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Evidence).
 
 ## Read the video timeline
 
-First compare **valid / actual frames** with **declared total frames**. Then compare ranges on the received timeline (**actual**) with positions declared by the watermark (**original**). Frame positions and clock time can diverge with variable frame rates.
+Compare **Valid frames** (valid / actual) with **Declared total frames**. For clips with frame identities, repeated copies of the same original frame count once toward coverage. **Timeline anomaly ranges** shows up to eight ranges, followed by the number of additional ranges. Frame numbers start at 1. **Actual** refers to the received sequence and **original** to positions recorded in the watermark. With variable frame rates, a frame number alone cannot tell you the playback time.
 
 | Observation | Example using frame identities A, B, C, D |
 | --- | --- |
@@ -41,7 +43,9 @@ First compare **valid / actual frames** with **declared total frames**. Then com
 
 These are illustrations. An unreadable frame alone cannot identify the edit. **Missing originals** already includes deletions and replacements. Do not add those counters a second time. A frame can retain its identity while its visual content changes.
 
-**Partially recovered** means text was found without full frame authentication. Older clips without timeline identity may authenticate every remaining frame while their original ordering remains uncertain.
+**Partially recovered** means text was found but the [whole clip check](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/src-tauri/src/video.rs) did not pass. For example, `4/4` valid frames with four declared frames can still have an order error. Conversely, all frame identities can authenticate while the visual verdict reports **Modification detected**. Check content-modified, uncertain and transformed frame counts separately.
+
+For older clips without frame identities, **Declared total frames** shows `-`. All remaining frames may authenticate, but the original order remains uncertain.
 
 ---
 

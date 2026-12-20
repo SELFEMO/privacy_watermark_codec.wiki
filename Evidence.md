@@ -1,10 +1,12 @@
-[Home](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  **English**  ·  [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Evidence-zh-CN)
+[Home](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  **English**  ·  [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Evidence-zh-CN)  ·  v2.0.1
 
 # Evidence manifests
 
-Use an evidence manifest to answer a specific question. Does the file in hand match an original or a marked output recorded during encoding? For example, a renamed delivery PNG can still match, while a visually identical re-export may differ.
+A trusted manifest lets you check whether a file matches the bytes of a recorded source or watermarked output. Renaming a PNG preserves its digest. Re-exporting the same picture can change it.
 
 ## Locate the record
+
+After at least one file succeeds, select **Open output folder** in **Encode**. Mode A opens the chosen folder. Follow the output path on the result to the individual file’s subfolder. Modes B and C open the batch folder and show the **Evidence manifest** path when available.
 
 | Mode | Where to look | Credential |
 | --- | --- | --- |
@@ -12,7 +14,13 @@ Use an evidence manifest to answer a specific question. Does the file in hand ma
 | B | `watermarked_batch_…/batch_evidence_manifest.json` | `shared.key` |
 | C | `custom_batch_…/batch_evidence_manifest.json` | Original password or exported `custom.key` |
 
-In a batch, inspect `entries` for successful items. Check the paths and the input index in the output filename. If writing the batch manifest fails, completed media and the existing key are retained. Keep them and record the failure. A later encoding run produces a separate record.
+Mode A saves the media, key and manifest together for each successful item. A batch manifest covers successful items only. Match the input index in the output filename to the import order, including failed items. If writing the batch manifest fails, keep the completed media and any saved key. A new run creates a separate record.
+
+## Read the JSON
+
+The manifest records `generatedAt` in UTC, `hashAlgorithm`, `signatureAlgorithm`, `manifestSignature` and `release` metadata about updates and package signing. It includes `salt`, `kdfAlgorithm` and `iterations` for key derivation. It omits the password, decryption key and watermark text.
+
+Each item in `entries` identifies the paths and `mediaType`. Images record `psnr` in dB. Videos record `frameCount`, the one-based `worstFrameIndex` and, when finite, `worstFramePsnrDb`. These values describe quality at encoding time.
 
 ## Compare a file yourself
 
@@ -25,16 +33,16 @@ In a batch, inspect `entries` for successful items. Check the paths and the inpu
 | Linux | `sha256sum "pier_watermarked.png"` |
 | Windows Command Prompt | `certutil -hashfile "pier_watermarked.png" SHA256` |
 
-3. Compare the full digest with `outputSha256` for the delivered file or `originalSha256` for the source. `keyFileSha256` applies to a saved key file. An image entry can include `psnr`. Video entries can include `frameCount`, `worstFrameIndex` and `worstFramePsnrDb`.
+3. Compare the full digest with `outputSha256` for the delivered file or `originalSha256` for the source. To check an archived `.key` file, hash it separately and compare with `keyFileSha256`. That field is `null` when Mode C exports no key.
 
 A mismatch can result from changing metadata alone. For visual differences use [Interpret changes](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Tamper-Detection). A digest comparison depends on the trustworthiness of the reference.
 
 ## What the backend verifies
 
-Version 1.0.3 registers the Tauri command `verify_evidence_manifest_cmd`. The desktop UI displays manifest paths but has no dedicated verification form. The command returns two separate findings.
+The desktop interface has no manifest verification form. Integrations can call the [Tauri command `verify_evidence_manifest_cmd`](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/src-tauri/src/commands.rs) with `manifestPath`, either `keyFile` or `customPassword`, and optionally `selectedFilePath` for one media file. Read the [verification results](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/src-tauri/src/evidence.rs) separately.
 
-- `manifestStatus` is `ok` or `mismatch` for the key-bound check. The app serializes the unsigned manifest fields, appends the derived key and computes SHA-256. Password verification uses the recorded salt and iteration count. An older record without derivation data can require the key file.
-- `selectedFileStatus` is `matches_original`, `matches_output`, `mismatch` or `not_checked`. A match can be against **any** entry in that manifest. Do not rely on the file match if the manifest check failed.
+- `manifestStatus` reports `ok` or `mismatch` for the key-bound check. `status` repeats that result. Password verification uses the stored derivation settings. Older records missing these settings may require the original key file.
+- `selectedFileStatus` reports `matches_original`, `matches_output` or `mismatch` against **any entry** in the manifest. Use `selectedFileSha256` to locate the exact entry. Omitting the file returns `not_checked`. A manifest mismatch makes the file comparison unreliable.
 
 Keep the original JSON private. Paths can expose project names and account names. A holder of the key can create a record. The check alone cannot establish authorship, a trusted timestamp or legal ownership.
 

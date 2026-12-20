@@ -1,14 +1,15 @@
-[Home](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  **English**  ·  [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Scanning-zh-CN)
+[Home](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  **English**  ·  [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Scanning-zh-CN)  ·  v2.0.1
 
 # Scan unknown images
 
-**Unknown image scan** helps you decide what to investigate when you have a picture but no key. It examines public structure and readable clues without decrypting a private note.
+Use **Unknown image scan** when you have a picture without its key. It probes for the app's public watermark header and separately searches the file for readable keywords. The private message stays encrypted.
 
 ## Inspect the received file
 
-1. Save the file as received. Taking a screenshot or saving through an editor can lose metadata and change the signal.
-2. In **Unknown image scan**, select images or drop a folder. Video is outside this tab's scope.
-3. Select **Scan privacy watermark**. Read the headline and the individual entries under **Scan feedback**.
+1. Keep the file as received. Screenshots and editor exports can remove metadata and change the signal.
+2. Click **Choose unknown images** or drop images or folders. Select PNG, JPG, JPEG, WebP, BMP, TIF or TIFF. This tab excludes video. Each image must fit both limits of **80,000,000 bytes** and **96,000,000 pixels**. If either side is shorter than 128 pixels, the scan skips the header probe and still checks keywords.
+3. Further selections and drops add files and skip duplicate paths. Expand **Current import** to remove an entry or **Clear import**. Click **Scan privacy watermark**. On Windows, **Keyless scan** from the image context menu replaces the scan list and starts automatically.
+4. Read **Scan feedback** in pages of 50. To stop early, select the global **Cancel task** button. The app shows the processed count and keeps results for those files. Starting another scan resets the feedback list.
 
 ```mermaid
 flowchart TD
@@ -20,14 +21,16 @@ flowchart TD
   C --> G["List keyword clues and excerpts separately"]
 ```
 
-| Finding | Interpretation and next step |
-| --- | --- |
-| Public header | Fields may include algorithm, salt, payload size and dimensions. Ask the sender for authorized credentials and use [Decode and recover](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Decoding). |
-| Keyword clue | A string such as C2PA, SynthID or Stable Diffusion was found in the inspected content. Review the excerpt and consult the relevant provenance tool. |
-| No header detected | Check the clue list anyway. Resampling, cropping, unsupported schemes and proprietary signals limit what this scan can detect. |
-| Scan failed | Check the file type, size and readability. A failed scan gives no finding about the watermark. |
+## Interpret the results
 
-For example, a JPEG can show a generation parameter block while the header summary reports no detection. A keyword does not verify a signed provenance record or establish who made a picture. Keep excerpts private if they contain prompts or identifying metadata.
+| What you see | Meaning and next step |
+| --- | --- |
+| **Trace found** | A public watermark header was detected. Check its algorithm, salt, payload bytes, route step, strength and any original dimensions. The message has yet to be authenticated. With authorization and credentials, use [Decode and recover](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Decoding). |
+| **Not detected** | This pass found no valid public header. Check the keyword list anyway. Cropping, resampling and other proprietary schemes can limit detection. |
+| **Keyword clue, unverified** | Up to eight snippets can include C2PA, SynthID, ComfyUI or a Stable Diffusion parameter block. Review the context and use the appropriate provenance tool for verification. |
+| **Failed** | Check the file size, pixel count, actual format and readability. Oversized images show the pixel count and limit. A failed scan gives no finding about the watermark. |
+
+For example, a JPEG can show **Not detected** and still list a Stable Diffusion parameter block. A keyword alone cannot verify a provenance signature, identify an author or prove that a particular generator was used. Keep snippets containing prompts or identifying information private.
 
 ---
 

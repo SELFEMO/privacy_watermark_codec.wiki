@@ -1,24 +1,63 @@
-[首页](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  [English](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Installation)  ·  **简体中文**
+[首页](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  [English](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Installation)  ·  **简体中文**  ·  v2.0.1
 
 # 安装与卸载
 
-打开 [GitHub Releases](https://github.com/SELFEMO/privacy_watermark_codec/releases)，在目标版本下展开 **Assets**，按系统和处理器选择安装包。源码压缩包用于开发。下文以 1.0.3 的产物命名规则为例，实际可下载的文件以该版本附件为准。
+本页对应 `codex/desktop-v2.0.1` 分支。下载前，请核对 [GitHub Releases](https://github.com/SELFEMO/privacy_watermark_codec/releases) 的标签与 **Assets** 附件，或查看 [Homebrew Cask 当前配置](https://github.com/SELFEMO/homebrew-tap/blob/main/Casks/privacy-watermark-codec.rb) 中的版本。实际提供的版本和包格式可能与下文不同。
 
-| 平台 | 选择 | 如何查看 |
+按运行应用的电脑选择 **Assets** 下的安装包。GitHub 自动生成的 **Source code** 压缩包可能缺少 Git LFS 管理的二进制文件。如需构建本页对应的提交，请参阅[开发与发布](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Development-zh-CN)。
+
+| 系统 | 如何查看 | 选择 |
 | --- | --- | --- |
-| macOS | Apple 芯片选 `arm64`，Intel 选 `x64` | 苹果菜单 → 关于本机 |
-| Windows | `x64` 或 `arm64` | 设置 → 系统 → 系统信息 → 系统类型 |
-| Linux | `x86_64` 对应 `x64`，`aarch64` 对应 `arm64` | `uname -m` |
+| macOS | 苹果菜单 → 关于本机 | Apple 芯片选 `arm64`，Intel 选 `x64` |
+| Windows | 设置 → 系统 → 系统信息 → 系统类型 | x64 处理器选 `x64`，ARM64 处理器选 `arm64` |
+| Linux | `uname -m` | `x86_64` 选 `x64`，`aarch64` 选 `arm64` |
+
+**升级或卸载前**，先退出应用，把媒体、密钥和证据清单备份到安装目录之外。Windows 的 NSIS 卸载程序会删除安装目录下的 `PrivacyWatermarkCodecData` 文件夹。详见[隐私与存储](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Privacy-and-Storage-zh-CN)。
 
 ## macOS
 
-打开 `privacy-watermark-codec-macos-arm64.dmg` 或对应的 `x64` 镜像。将 **Privacy Watermark Codec** 拖到右侧的**应用程序**，复制完成后弹出镜像，再从“应用程序”启动。如果拿到的是独立 `.app`，先复制到“应用程序”。
+打开 `privacy-watermark-codec-macos-arm64.dmg` 或 `privacy-watermark-codec-macos-x64.dmg`。在访达中将 **Privacy Watermark Codec** 拖到**应用程序**，复制完成后弹出镜像，再从“应用程序”启动。手动安装的应用可在退出后移到废纸篓。
 
-1.0.3 的构建流程未配置 Developer ID 签名与公证。即使通过 Homebrew 安装，macOS 也可能阻止首次打开。请核实来源并参阅 [Apple 的说明](https://support.apple.com/zh-cn/102445)，保持系统安全保护开启。
+本分支采用临时签名（ad hoc），未配置 Apple Developer ID 签名或公证。如果系统无法验证开发者，先确认来源与文件完整性，再参阅 [Apple 的说明](https://support.apple.com/zh-cn/102445)。如果系统提示应用已损坏，请停止打开，检查处理器架构，将 DMG 的 SHA-256 与该版本对应附件的摘要比对，再验证已安装的应用。
 
-### 通过 Homebrew 管理
+```sh
+codesign --verify --deep --strict --verbose=2 "/Applications/Privacy Watermark Codec.app"
+```
 
-仅在[独立 Tap](https://github.com/SELFEMO/homebrew-tap) 已提供指向实际发行版的 `Casks/privacy-watermark-codec.rb` 后使用。仓库中有发布工作流不代表已经上架。同一台 Mac 建议只选一种安装方式。
+请保持系统安全保护开启。摘要一致可以核对文件完整性，无法证明发布者身份。
+
+## Windows
+
+应用需要 WebView2 运行时。使用预编译安装包无需安装 Rust 或 MSVC。两种格式均内置与所选架构匹配的 FFmpeg。
+
+- **NSIS**（`privacy-watermark-codec-windows-x64.exe` 或 `privacy-watermark-codec-windows-arm64.exe`）可选英文或简体中文，为当前用户安装。请留意安装位置。如果路径位于 `C:\`，[安装脚本](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/src-tauri/windows/installer-hooks.nsh)会从 D 到 Z 依次寻找首个可用盘符。安装后可从图片右键菜单进入编码、解码和扫描。
+- **MSI**（`privacy-watermark-codec-windows-x64.msi` 或 `privacy-watermark-codec-windows-arm64.msi`）采用简体中文 WiX 安装程序，不执行上述 NSIS 脚本。需要图片右键菜单时请选择 NSIS。
+
+启动后打开**诊断**，查看**平台**。x64 安装包应显示 `windows_x64`，ARM64 安装包应显示 `windows_arm64`。校验失败时请按 [FFmpeg 排查步骤](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FAQ-zh-CN#视频与-ffmpeg)检查。卸载时打开**设置 → 应用 → 已安装的应用**。
+
+## Linux
+
+按发行版和处理器选择 DEB 或 RPM。请确认系统提供 GTK 3 和 WebKitGTK 4.1。glibc 或 WebKitGTK 版本过旧可能导致应用无法启动。
+
+| CPU | Debian / Ubuntu | Fedora |
+| --- | --- | --- |
+| x86_64 | `privacy-watermark-codec-linux-x64.deb` | `privacy-watermark-codec-linux-x64.rpm` |
+| aarch64 | `privacy-watermark-codec-linux-arm64.deb` | `privacy-watermark-codec-linux-arm64.rpm` |
+
+在下载目录中执行对应发行版的命令。下例使用 x64，ARM64 电脑请将文件名中的 `x64` 换成 `arm64`。
+
+- **Debian / Ubuntu** — `sudo apt install ./privacy-watermark-codec-linux-x64.deb`
+- **Fedora** — `sudo dnf install ./privacy-watermark-codec-linux-x64.rpm`
+
+安装后用普通账户从桌面菜单启动。卸载前先退出应用，再用原包管理器移除。可按 [Linux 安装与卸载指南](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/LINUX_BUILD.zh-CN.md#安装与卸载)从下载的文件查询包名。
+
+**AppImage** 是可选的便携版。若有对应附件，在文件属性中允许作为程序执行，再用普通账户从桌面打开。退出后删除文件即可移除程序，FFmpeg 缓存仍可能留在[用户数据目录](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Privacy-and-Storage-zh-CN)。挂载失败或图标未更新时，请参阅 [Linux 常见问题](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FAQ-zh-CN#linux-桌面与-appimage)。
+
+## macOS 和 Linux 上的 Homebrew
+
+[Cask 模板](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/.github/homebrew/privacy-watermark-codec.rb.in)在 macOS 上选择 DMG，在 Linux 上从 DEB 中提取应用，两个平台均面向 ARM64 和 x64。Linux 需要 `ar` 和 `tar` 解包，并依赖系统的 GTK 3 与 WebKitGTK 4.1 运行库。实际版本、平台和 SHA-256 摘要以当前 Cask 配置为准。
+
+下面三行依次用于**安装**、**升级**和**卸载**，按需执行一行。后续操作请沿用同一包管理器。
 
 ```sh
 brew install --cask selfemo/tap/privacy-watermark-codec
@@ -26,24 +65,7 @@ brew upgrade --cask selfemo/tap/privacy-watermark-codec
 brew uninstall --cask selfemo/tap/privacy-watermark-codec
 ```
 
-三行依次用于安装、升级、卸载，按需执行其中一行。Cask 按处理器选择 DMG，Homebrew 核对 SHA-256。手动安装的应用在退出后可从“应用程序”移到废纸篓。
-
-## Windows
-
-打开对应架构的 NSIS `.exe`，选择安装语言，按向导为当前用户安装。NSIS 安装器还会添加图片右键菜单。如果该版本同时提供 MSI，选择一种安装格式即可。卸载时打开**设置 → 应用 → 已安装的应用**。
-
-## Linux
-
-运行 `uname -m` 查看处理器架构，再从发行附件中选择对应的安装包。
-
-| CPU | Debian / Ubuntu | Fedora |
-| --- | --- | --- |
-| x86_64 | `privacy-watermark-codec-linux-x64.deb` | `privacy-watermark-codec-linux-x64.rpm` |
-| aarch64 | `privacy-watermark-codec-linux-arm64.deb` | `privacy-watermark-codec-linux-arm64.rpm` |
-
-通过系统软件包管理器打开并安装，卸载时也使用该管理器。若发行版附件提供 AppImage，在文件属性中允许作为程序执行，打开即可使用。退出后删除该 AppImage 文件即可移除程序。
-
-**升级或卸载前**先备份媒体、密钥和证据清单，特别注意可执行文件旁的资料，详见[隐私与存储](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Privacy-and-Storage-zh-CN)。安装后建议先完成[快速开始](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Getting-Started-zh-CN)，处理视频前查看 **FFmpeg 信息**。
+若提示需要信任，请先审阅 Cask 内容，再决定是否运行 `brew trust --cask selfemo/tap/privacy-watermark-codec`。安装后可按[快速开始](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Getting-Started-zh-CN)操作，处理视频前打开语言切换按钮旁的**诊断**。
 
 ---
 

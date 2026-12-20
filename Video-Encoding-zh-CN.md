@@ -1,19 +1,28 @@
-[首页](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  [English](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Video-Encoding)  ·  **简体中文**
+[首页](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  [English](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Video-Encoding)  ·  **简体中文**  ·  v2.0.1
 
 # 视频编码
 
-需要让每帧都带有文字和片中位置时，使用视频编码。长录像建议先取一段短片试用，成品体积可能明显大于源文件。
+视频逐帧写入正文、片段标识和帧位置。先用一段短片试读，成品 MP4 可能明显大于源文件。
 
 ## 开始前
 
-打开 **FFmpeg 信息**，点击**重新检测**，确认内置 `ffmpeg`、`ffprobe` 均可用且摘要匹配。工作盘要能存放临时 RGB 帧，目标盘要能存放成品 MP4，两者可能位于不同磁盘。
+1. 打开语言切换按钮旁的 **诊断**，确认显示 **运行时可用**。视频任务启动前会校验 `ffmpeg` 和 `ffprobe`。若校验失败，请先[核对工具的实际路径和摘要](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Features-zh-CN#检查视频工具)，再按[常见问题](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FAQ-zh-CN#视频与-ffmpeg)排查。
+2. 可选 MP4、MOV、MKV、AVI、WebM。抽出的每帧须符合[图片编码](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Image-Encoding-zh-CN)的尺寸和容量要求。编解码时单个视频累计最多 **16,588,800,000 像素**。分辨率固定时按宽 × 高 × 帧数计算，相当于 1920 × 1080 的 8,000 帧，或 3840 × 2160 的 2,000 帧。超限时缩短片段或降低分辨率。
+3. 工作盘要能容纳抽取的源帧、写入水印的帧和成品回读帧。另为目标目录中的 MP4 预留空间。两者可能位于不同磁盘。
 
 ## 给短片写入水印
 
-1. 在**编码水印**中加入 `demo.mov`，选择输出目录，输入 `Training / Session 04`，选择模式 A。
-2. 展开**高级设置**，先将**视频编码并行度**保持为 1。该参数作用于抽帧后的嵌入阶段。
-3. 点击**开始编码**。即使视频已经封装，也要等待成品回读结束。
-4. 归档时保留 `demo_watermarked.mp4`、`demo.key` 和 `demo_evidence_manifest.json`。交付时单独发送 MP4。
+1. 在 **编码水印** 中加入 `demo.mov`，选择输出目录，输入 `Training / Session 04`，选择模式 A。
+2. 展开 **高级设置**，首次使用可保留强度 **8** 和 **视频编码并行度** **1**。并行度范围为 1–8，只影响抽帧后的嵌入。
+3. 点击 **开始编码**。封装后还需等待逐帧回读。点击 **取消任务** 会保留此前已完成的文件。
+4. 成功后点击 **打开输出目录**，进入下列子目录。归档三份文件，交付时单独发送 MP4。
+
+```text
+demo_watermarked/
+├── demo_watermarked.mp4
+├── demo.key
+└── demo_evidence_manifest.json
+```
 
 ```mermaid
 flowchart TD
@@ -28,7 +37,9 @@ flowchart TD
 
 ## 怎样看待回读结果
 
-逐帧时间戳用于保留可变帧率。编码器以 `libx264rgb` 和 CRF 0 无损保存**已经写入水印**的 RGB 帧，嵌入过程本身会改变像素。每一帧成品解码后与对应源帧相比都必须高于 40 dB。重点查看最低值及其帧号。
+应用取第一路非封面视频流，以 `libx264rgb` 和 CRF 0 无损保存已写入水印的 RGB 帧。嵌入本身会改变像素。封装时复制可用音轨，不带入字幕或其他视频流。
+
+应用逐帧核对显示时间戳，并检查末帧时长，以保留可变帧率。帧数、正文认证、片段标识和帧位置都须通过检查。每一帧成品解码后与对应源帧相比，RGB PSNR 都必须严格高于 40 dB。查看结果中的帧数、最差帧编号和最低 PSNR。
 
 **常见问题**
 

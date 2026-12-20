@@ -1,46 +1,87 @@
-[首页](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  [English](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FAQ)  ·  **简体中文**
+[首页](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  [English](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FAQ)  ·  **简体中文**  ·  v2.0.1
 
 # 常见问题
 
-先确定问题发生在哪一步。定位原因前，保留原件、失败副本以及已经成功写出的文件。
+保留原件、收到的副本和已完成的输出，先从出错的环节排查。
 
-## 安装与导入
+## 安装与启动
 
-**找不到适合本机的安装包怎么办？** 查看目标版本实际发布的附件。构建命令或源码压缩包不能说明对应安装包已经上传。Homebrew 找不到 Cask 时，先查看 Tap 中是否已有对应条目。见[安装与卸载](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Installation-zh-CN)。
+**为什么找不到 v2.0.1？** 本 Wiki 对应 `codex/desktop-v2.0.1` 分支。请查看实际的[发行附件](https://github.com/SELFEMO/privacy_watermark_codec/releases)或 [Cask 版本](https://github.com/SELFEMO/homebrew-tap/blob/main/Casks/privacy-watermark-codec.rb)。需要本页对应的提交时，按[开发与发布](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Development-zh-CN)从源码构建。
 
-**为什么编码能选 TIFF，解码却不能？** 两个页签的选择器范围不同。原件为 TIFF 时，解码请选择写入水印后的 PNG。扩展名清单见[功能与格式](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Features-zh-CN)。
+**“自动更新”会安装新版本吗？** [诊断面板](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/src/components/FfmpegPanel.vue)展示构建时的元数据。构建时同时声明更新清单地址和发布包签名，[该状态](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/src-tauri/src/release.rs)就显示为**已启用**。这项显示无法证明已下载更新或已验证签名，也不会执行安装。请沿用原来的[安装方式](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Installation-zh-CN)升级。
 
-**“图像像素数超过上限”是什么意思？** 用宽度乘高度，与像素上限比较。文件压缩后占用很小，展开后也可能是一张很大的位图。
+**Windows 图片右键菜单在哪里？** 右键点击图片，查找 **Privacy Watermark Codec**。NSIS 安装程序会为执行安装的用户注册菜单。MSI 不执行这些脚本。
 
-| 操作 | 当前限制 |
+**Windows 从源码构建时为什么找不到 `link.exe`？** Cargo 预检通过也可能缺少链接器。请检查[目标架构的 MSVC 生成工具和 Windows SDK](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/README.zh-CN.md#windows-构建环境)，然后重新打开命令提示符。运行已安装的应用无需这些构建工具。
+
+**为什么 Mac 关闭窗口后仍在处理？** 红色关闭按钮和 Command-W 会隐藏窗口。点击程序坞图标即可返回。任务期间按 Command-Q 可调出退出确认。如果启动时提示应用已损坏，请按[安装说明](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Installation-zh-CN#macos)检查 DMG 和签名。
+
+## Linux 桌面与 AppImage
+
+**为什么 Dock 仍显示旧图标，或点击后打开开发版？** 先退出开发版。重复启动应用可能会唤起已有窗口。取消固定旧图标，从桌面菜单启动已安装的应用。必要时注销后重新登录。[Linux 清理命令](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/LINUX_BUILD.zh-CN.md#常见问题)只移除开发版入口。
+
+**AppImage 挂载被拒绝怎么办？** 先用普通账户从桌面启动。也可在下载目录中尝试 `./privacy-watermark-codec-linux-x64.AppImage --appimage-extract-and-run`，文件名以实际下载为准。解包到临时目录后，FFmpeg 缓存位置可能改变。也可改用对应的 [DEB 或 RPM](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Installation-zh-CN#linux)，无需挂载 AppImage。
+
+**GStreamer 提示缺少 `appsink` 怎么办？** 使用下载的 AppImage 时，可反馈具体文件名与报错，或改用对应的 DEB 或 RPM。自行打包时，请在构建机运行 `gst-inspect-1.0 appsink`，再检查包内是否有 `usr/lib/gstreamer-1.0/libgstapp.so`。
+
+**AppImage 打包失败怎么办？** 在构建机运行 `npm run tauri:build:linux:appimage:diagnose`，如已生成 `pwc-appimage-build.log`，请一并查看。详见 [AppImage 依赖与工具预取](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/LINUX_BUILD.zh-CN.md#appimage)。
+
+**在 Ubuntu 26.04 上需要修改键盘无障碍设置吗？** 无需修改。构建机上的 `libgtk-3-0t64` 版本为 `3.24.52-0ubuntu1` 且目标架构与本机一致时，打包脚本会自动将[修补后的 GTK 库](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/LINUX_BUILD.zh-CN.md#gtk-补丁与构建缓存)放入 AppImage，仅供该包使用。预取只下载打包工具，首次编译 GTK 仍需联网。
+
+## 导入与尺寸限制
+
+**拖入文件夹为什么会漏掉文件？** 媒体导入会追加支持的路径并跳过重复项。[文件夹遍历](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/src-tauri/src/drop_paths.rs)跳过符号链接和不可读目录，最多深入 32 层，单次递归导入上限为 10,000 个文件。可将较小的子文件夹分批拖入。密钥区接收 `.key` 或 `.json` 文件，输出区接收文件夹。
+
+**为什么不能选择 TIFF 或 BMP 解码？** 编码和扫描允许选择这些源文件。解码时请选择带水印的 PNG。详见[功能与格式](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Features-zh-CN)。
+
+**文件很小，为什么超限？** 像素数按展开后的宽度乘高度计算。扫描还会检查磁盘上的文件大小。
+
+| 操作 | 限制 |
 | --- | --- |
-| 图片嵌入 | 每边至少 256 像素、最多 65,535 像素，总计不超过 64,000,000 像素。满足尺寸后仍需检查文字容量。 |
+| 图片嵌入 | 每边 256 至 65,535 像素，总计不超过 64,000,000 像素 |
 | 图片提取 | 每边至少 128 像素，总计不超过 96,000,000 像素 |
 | 图片扫描 | 总计不超过 96,000,000 像素，文件不超过 80,000,000 字节 |
 
-写入前可改用尺寸合适的原件。已经带水印的图请先保留收到的原文件，再用副本尝试调整尺寸。
-
 ## 编码与读取
 
-**文字很短，为什么也写不进去？** 短文字同样需要头部、指纹、认证和纠错空间。调整强度前先区分具体错误，见[参数与画质](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Parameters-zh-CN)。
+**文字很短，为什么也写不进去？** 水印头、指纹、认证和纠错数据也需要空间。容量和画质分别检查，实际 PSNR 必须高于 40 dB。调整[参数](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Parameters-zh-CN)前请先查看具体报错。
 
-**扫描能找回密码吗？** 不能。公开头可以包含盐值，但不会给出解密密钥。请查找归档的配套密钥或密码，见[密钥与密码](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Key-Management-zh-CN)。
+**扫描能找回密码吗？** 不能。公开头可能含有盐值，请查找原密码或配套的[密钥文件](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Key-Management-zh-CN)。证据清单 JSON 无法解密水印。
 
-**为什么没有深入恢复按钮？** 超时、未找到有效头或正文损坏时才会出现该入口。凭据错误和文件读取失败需要另行处理，见[解码与恢复](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Decoding-zh-CN)。
+**为什么没有深入恢复按钮？** 图片常规几何恢复的时间预算为 10 秒。超时、未找到有效头或正文损坏时，可对单个文件重试，深入恢复最多 60 秒。认证或读取失败时，请先检查凭据或文件是否可读。新编码的文件请使用更新后的解码器。详见[解码与恢复](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Decoding-zh-CN)。
 
-**文字正确，为什么还提示修改？** 检查裁剪、翻转或局部编辑。画面判读见[篡改检测与判读](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Tamper-Detection-zh-CN)，逐字节比对见[证据清单](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Evidence-zh-CN)。
+**文字正确，为什么还提示修改？** 正文认证与画面检查各有用途。可按[篡改检测与判读](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Tamper-Detection-zh-CN)排查裁剪、翻转或局部编辑。需要精确比对文件时请使用[证据清单](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Evidence-zh-CN)。
 
-## 视频与性能
+## 视频与 FFmpeg
 
-**为什么视频在编码完成前就被拒绝？** 像素帧预算按宽 × 高 × 帧数计算，上限为 1920 × 1080 × 8,000。1080p 对应 8,000 帧，3840 × 2160 对应 2,000 帧。按每秒 30 帧估算，分别约为 267 秒和 67 秒。可在嵌入前缩短源视频或降低分辨率。磁盘可用空间还要另行考虑。
+**为什么视频被拒绝？** 宽 × 高 × 帧数不得超过 1920 × 1080 × 8,000。按每秒 30 帧计算，1080p 约为 267 秒，3840 × 2160 约为 67 秒。可在嵌入前缩短源视频或降低分辨率。抽帧还需要可用磁盘空间。
 
-**FFmpeg 提示二进制缺失或哈希异常怎么办？** 打开 **FFmpeg 信息**，重新检测并检查两个工具。已安装的应用建议从项目发行页重新获取正确的软件包。源码环境请检查 Git LFS 文件、架构和执行权限，见[开发与发布](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Development-zh-CN)。
+**FFmpeg 不可用或校验失败怎么办？** 打开语言切换按钮旁的**诊断**，点击**重新检测**。
 
-**AppImage 打包中断怎么办？** 在 Linux 构建机上可通过 `npm run tauri:build:linux:appimage:diagnose` 定位缺少的依赖，并查看构建输出指向的 AppImage 日志。也可查看发行页是否已有适合系统的 DEB 或 RPM。
+1. 核对**平台**与当前应用的架构。例如在 x64 上构建的 Windows ARM64 安装包，启动后应显示 `windows_arm64`。
+2. 在**二进制与哈希**中查看每个工具的版本、**路径**和报错。将 FFmpeg 清单中的**期望 SHA-256** 与该文件的**实际 SHA-256** 比对。安装包下载文件有单独的摘要。
+3. **运行时可用**只反映 `ffmpeg` 和 `ffprobe` 的状态。打包版[处理视频前](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/src-tauri/src/ffmpeg.rs)要求这两个工具的摘要均有效且匹配。`ffplay` 需单独查看。若清单列出它但文件缺失，诊断页可能显示**资源异常**。
+
+**应该看到什么路径？** 下表的 `<platform>` 表示**诊断**中显示的平台，如 `linux_x64` 或 `linux_arm64`。
+
+| 运行方式 | 预期目录 |
+| --- | --- |
+| Windows | 安装目录下的 `vendor/ffmpeg/<platform>/` |
+| macOS | 应用包内的 `Contents/Resources/vendor/ffmpeg/<platform>/` |
+| DEB 或 RPM | `/usr/lib/Privacy Watermark Codec/vendor/ffmpeg/<platform>/` |
+| Linux Homebrew Cask | [Cask 模板](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/.github/homebrew/privacy-watermark-codec.rb.in)将文件放在解包目录下的 `usr/bin/vendor/ffmpeg/<platform>/`。请在**诊断**中核对实际路径。 |
+| Linux AppImage | 可写数据目录下的 `PrivacyWatermarkCodecData/ffmpeg-cache/<platform>/` |
+| 开发版 | 工作副本中的 `src-tauri/vendor/ffmpeg/<platform>/` |
+
+使用 AppImage 时，请检查[运行缓存](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/LINUX_BUILD.zh-CN.md#运行时验收)的写入权限与可用空间。若安装的资源缺失或变动，请重新安装来源可信、架构匹配的软件包。安装系统版 FFmpeg 或刷新源码清单都无法修复已安装的应用。
+
+**为什么 Windows 打包后源码清单没有更新？** [打包脚本](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/scripts/build-release.mjs)按 Windows 目标架构分别生成 `target/.tauri/ffmpeg/<platform>/manifest.json`，再将对应清单放入包内的 `vendor/ffmpeg/manifest.json`。即使交叉编译，也会保留 `src-tauri/vendor/ffmpeg/manifest.json` 及其本地修改。macOS 打包使用临时副本，Linux 打包会刷新源码清单。
+
+开发时请检查 Git LFS 二进制文件、目标架构和执行权限。`npm run desktop:dev` 和 `npm run ffmpeg:manifest` 都会按当前主机架构刷新源码清单。仅开发版可在期望摘要为空或格式无效时临时采用实际摘要。格式有效但不匹配时，校验仍会失败。
 
 ## 如何反馈可复现的问题
 
-在 [Issues](https://github.com/SELFEMO/privacy_watermark_codec/issues) 提供应用版本、系统与处理器、安装方式、操作步骤、文件格式、尺寸或帧数，以及脱敏后的准确报错。说明未经修改的水印成品能否正常读取。不要上传真实密钥、密码、私密媒体或未脱敏的清单。
+在 [Issues](https://github.com/SELFEMO/privacy_watermark_codec/issues) 中提供应用版本、系统与处理器、安装方式、操作步骤、文件格式、尺寸或帧数以及脱敏后的准确报错。说明未经修改的水印成品能否正常读取。不要提交真实密钥、密码、私密媒体、本机路径或未脱敏的清单。
 
 ---
 

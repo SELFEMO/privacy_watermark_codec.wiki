@@ -1,8 +1,8 @@
-[Home](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  **English**  ·  [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Robustness-zh-CN)
+[Home](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  **English**  ·  [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Robustness-zh-CN)  ·  v2.0.1
 
 # Recovery limits
 
-The most informative comparison uses two files and the same credential. Decode the archived marked output first. Then decode the edited or forwarded copy. This separates a credential problem from a change introduced during delivery.
+Use the same credential to decode the archived watermarked output first, then the edited or forwarded copy. If only the copy fails, ask for the earliest available export. If both fail, check that the archive is the marked output and that the key or password belongs to it.
 
 ## What the decoder can try
 
@@ -16,7 +16,7 @@ The most informative comparison uses two files and the same credential. Decode t
 
 ## What was observed
 
-These are **historical examples** from the [validation record](https://github.com/SELFEMO/privacy_watermark_codec/blob/main/VALIDATION.md), not a new 1.0.3 benchmark. The first three rows belong to one photo series. The JPEG rows use a different 1024 × 768 synthetic fixture.
+These **historical examples** come from the 0.2.12 media tests in the [validation record](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/VALIDATION.md). They provide no benchmark for v2.0.1. The first three rows belong to one photo series. The JPEG rows use a different 1024 × 768 synthetic fixture.
 
 | Sample | Payload authentication | Visual finding |
 | --- | --- | --- |
@@ -30,7 +30,13 @@ In that photo series the marked image and eight derivatives all yielded authenti
 
 ## If the received copy fails
 
-Try the earliest available export without stretching or rotating it again. Use [deep recovery](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Decoding) if offered. Preserve the failed file and record the transformation history. Re-encoding it with a new watermark would answer a different question. A timeout tells you the search ended, not that a watermark never existed.
+1. On **Decode**, expand **Inspection details** for the failed item. Check the file path and the error. For an authentication failure, check the credential. For unreadable media, check the file and format.
+2. When the task ends, keep the credential selected. A timeout, missing valid header or damaged payload can make **Deep recovery (up to 60 seconds)** available. Selecting it [retries that item](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/src/useMediaTasks.ts) and updates its result in place. Save the first error beforehand if you need a record.
+3. If recovery still fails, preserve the received file and its processing history. Try an earlier copy without stretching, rotating or watermarking it again.
+
+[Standard image recovery](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/crates/watermark-core/src/recovery.rs) allows up to 10 seconds per image, deep recovery up to 60. With [video](https://github.com/SELFEMO/privacy_watermark_codec/blob/08f299e664242e516c166a8a89eb8cdde358ad1b/src-tauri/src/video.rs), eligible failed frames share one 10- or 60-second geometry search after the first pass. Extracting frames and checking the full clip take additional time. A video may return **Partially recovered** if some text survives. A video timeout without recovered text can offer the same retry button.
+
+A search can finish early when it runs out of candidates. A timeout means the search reached its limit. Neither outcome proves the file never carried a watermark. See [Decode and recover](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Decoding) for the full workflow.
 
 ---
 

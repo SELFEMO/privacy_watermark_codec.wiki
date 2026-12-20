@@ -1,19 +1,28 @@
-[Home](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  **English**  ·  [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Video-Encoding-zh-CN)
+[Home](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  **English**  ·  [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Video-Encoding-zh-CN)  ·  v2.0.1
 
 # Encode videos
 
-Use video encoding when each frame needs to carry a message and its place in a clip. Try a short excerpt before committing a long recording. The output may be much larger than the original.
+Video encoding embeds the text, clip identity and frame position in each frame. Try a short excerpt first. The MP4 can be considerably larger than the source.
 
 ## Before starting
 
-Open **FFmpeg info** and choose **Refresh**. Check that the bundled `ffmpeg` and `ffprobe` are available and match the recorded digests. Allow space for temporary RGB frames on the working volume and for the finished MP4 on the destination volume. These can be different drives.
+1. Open **Diagnostics** beside the language switcher and look for **Runtime ready**. Video tasks verify both `ffmpeg` and `ffprobe` before use. If the check fails, [review the actual paths and hashes](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Features#check-the-video-tools) and follow the [troubleshooting guide](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FAQ#video-and-ffmpeg).
+2. Choose MP4, MOV, MKV, AVI or WebM. Each extracted frame must meet the size and capacity requirements for [image encoding](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Image-Encoding). Both encoding and decoding allow at most **16,588,800,000 pixels** across one clip. At constant resolution, multiply width × height × frame count. This allows 8,000 frames at 1920 × 1080 or 2,000 at 3840 × 2160. Shorten the clip or reduce its resolution if it exceeds the limit.
+3. Allow space on the working volume for extracted, marked and verification frames. Reserve space for the MP4 in the output folder as well. These can be different drives.
 
 ## Mark a clip
 
 1. Add `demo.mov` in **Encode**. Choose the output folder, enter `Training / Session 04` and select Mode A.
-2. Expand **Advanced settings**. Start with **Video encode parallelism** at 1. This setting affects embedding after extraction.
-3. Select **Start encoding**. Let the final verification finish even after the output video has been assembled.
-4. Keep `demo_watermarked.mp4`, `demo.key` and `demo_evidence_manifest.json` together for archiving. Deliver the MP4 separately.
+2. Expand **Advanced settings**. Start at strength **8** and **Video encode parallelism** of **1**. The 1–8 setting affects only embedding after extraction.
+3. Select **Start encoding**. Wait for frame verification after muxing finishes. **Cancel task** preserves files completed earlier in the batch.
+4. After success, select **Open output folder** and enter the subfolder shown below. Archive all three files and deliver the MP4 separately.
+
+```text
+demo_watermarked/
+├── demo_watermarked.mp4
+├── demo.key
+└── demo_evidence_manifest.json
+```
 
 ```mermaid
 flowchart TD
@@ -28,7 +37,9 @@ flowchart TD
 
 ## What the checks mean
 
-Frame timestamps preserve variable timing. The encoder uses `libx264rgb` at CRF 0 to preserve **marked** RGB frames. The watermark itself changes pixels. Every decoded output frame must exceed 40 dB against the corresponding decoded source frame. Inspect the lowest value and its frame number.
+The app takes the first video stream excluding cover art. It uses `libx264rgb` at CRF 0 to preserve the marked RGB frames losslessly. Embedding itself changes pixels. The MP4 includes copied audio when present and omits subtitles and additional video streams.
+
+The app checks each presentation timestamp and the final frame duration to preserve variable timing. It verifies the frame count, authenticated text, clip identity and frame position. Each decoded output frame must exceed 40 dB RGB PSNR against the corresponding decoded source frame. Look for the frame count, worst frame number and lowest PSNR in the results.
 
 **Common problems**
 
