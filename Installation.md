@@ -59,6 +59,8 @@ The [v2.0.1 Cask template](https://github.com/SELFEMO/privacy_watermark_codec/bl
 
 On Linux, Homebrew uses `ar` and `tar` to extract the DEB. The app needs GTK 3 and WebKitGTK 4.1. The template keeps the tools under `usr/lib/Privacy Watermark Codec/vendor/ffmpeg/` inside the Cask staging directory. In **Diagnostics**, look for `linux_x64/` or `linux_arm64/` there, depending on the installed app.
 
+**Linux x64 installation** — The [2.0.1 verification record](https://github.com/SELFEMO/privacy_watermark_codec/blob/main/VALIDATION.md#linux-x64-homebrew-cask-201) covers desktop launch, icon loading and all three media tools on Ubuntu 26.04.1. When switching from a system DEB, quit the app and remove that package with its original package manager before running the first command below. Use `brew upgrade --cask` only for an existing Homebrew installation.
+
 Run just the line for **install**, **upgrade** or **uninstall**, respectively. Use the same package manager for subsequent changes.
 
 ```sh

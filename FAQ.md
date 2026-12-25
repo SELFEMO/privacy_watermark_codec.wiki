@@ -75,7 +75,9 @@ Keep the original, the received copy and any completed output. Start with the st
 | Linux AppImage | `PrivacyWatermarkCodecData/ffmpeg-cache/<platform>/` in writable storage |
 | Development | `src-tauri/vendor/ffmpeg/<platform>/` in the checkout |
 
-The [v2.0.1 Homebrew template](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/.github/homebrew/privacy-watermark-codec.rb.in) preserves the DEB layout inside the Cask directory. For example, on Linux x64 the **Diagnostics** path for FFmpeg ends in `usr/lib/Privacy Watermark Codec/vendor/ffmpeg/linux_x64/ffmpeg`. Earlier Casks may use a different layout. Check your installed version with `brew list --cask --versions privacy-watermark-codec`.
+In the [Linux x64 installation check](https://github.com/SELFEMO/privacy_watermark_codec/blob/main/VALIDATION.md#linux-x64-homebrew-cask-201), the 2.0.1 release ran `ffmpeg`, `ffprobe` and `ffplay` from `usr/lib/Privacy Watermark Codec/vendor/ffmpeg/linux_x64/` inside the Cask directory. All three SHA-256 hashes matched the manifest. See the [v2.0.1 Cask template](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/.github/homebrew/privacy-watermark-codec.rb.in) for the layout. Tool lists and paths can vary by version.
+
+**Why does Homebrew report a missing formula or an uninstalled Cask on Linux?** This app uses `--cask` on Linux. Check `brew list --cask --versions privacy-watermark-codec`. A DEB installed by the system package manager will not appear there. For a first installation or a switch from a DEB, follow the [Homebrew installation steps](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Installation#homebrew-on-macos-and-linux).
 
 For AppImage, check write access and free space in the [runtime cache](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/LINUX_BUILD.md#runtime-checks). If installed resources are missing or changed, reinstall a trusted package for your CPU. Installing system FFmpeg or refreshing the source manifest won’t repair an installed copy.
 

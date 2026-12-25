@@ -75,7 +75,9 @@
 | Linux AppImage | 可写数据目录下的 `PrivacyWatermarkCodecData/ffmpeg-cache/<platform>/` |
 | 开发版 | 工作副本中的 `src-tauri/vendor/ffmpeg/<platform>/` |
 
-[v2.0.1 Homebrew 模板](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/.github/homebrew/privacy-watermark-codec.rb.in)在 Cask 解包目录内保留 DEB 原有的目录结构。例如，在 Linux x64 上，**诊断**中的 FFmpeg 路径应以 `usr/lib/Privacy Watermark Codec/vendor/ffmpeg/linux_x64/ffmpeg` 结尾。旧版 Cask 的布局可能不同，可用 `brew list --cask --versions privacy-watermark-codec` 查看已装版本。
+[Linux x64 实机验证](https://github.com/SELFEMO/privacy_watermark_codec/blob/main/VALIDATION.md#linux-x64-homebrew-cask-201)中，2.0.1 发行包的 `ffmpeg`、`ffprobe` 和 `ffplay` 均来自 Cask 目录下的 `usr/lib/Privacy Watermark Codec/vendor/ffmpeg/linux_x64/`，三个 SHA-256 均与清单匹配。目录布局见 [v2.0.1 Cask 模板](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/.github/homebrew/privacy-watermark-codec.rb.in)。不同版本的工具列表和目录可能不同。
+
+**Linux 上为什么提示找不到 Formula 或 Cask 未安装？** 本应用在 Linux 上使用 `--cask`。用 `brew list --cask --versions privacy-watermark-codec` 查看安装记录。系统包管理器安装的 DEB 不会出现在这里。首次安装或切换安装方式时，按 [Homebrew 安装步骤](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Installation-zh-CN#macos-和-linux-上的-homebrew)操作。
 
 使用 AppImage 时，请检查[运行缓存](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/LINUX_BUILD.zh-CN.md#运行时验收)的写入权限与可用空间。若安装的资源缺失或变动，请重新安装来源可信、架构匹配的软件包。安装系统版 FFmpeg 或刷新源码清单都无法修复已安装的应用。
 

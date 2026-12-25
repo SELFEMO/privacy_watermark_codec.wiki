@@ -144,12 +144,13 @@ privacy-watermark-codec-linux-x64.deb
 提交 [`86901e6`](https://github.com/SELFEMO/privacy_watermark_codec/commit/86901e685fb94a092e15d22718841ca5fa717fdc) 的打包验证覆盖以下两项变更。其他验收的版本和环境见[项目平台记录](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/README.zh-CN.md#当前验证状态)及[早期媒体测试](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/VALIDATION.md)。
 
 - **macOS DMG** — 临时目录位于单独的 APFS 卷，ARM64 和 x64 均完成跨卷构建。两份压缩镜像只读挂载后，包内应用均通过校验。
-- **Linux Homebrew** — 在 macOS 上用 x64 和 ARM64 两组 DEB 目录样本执行模板解包步骤，两种架构的 `ffmpeg`、`ffprobe` 和 `ffplay` 路径及 SHA-256 摘要均匹配。尚未在 Linux 上实装 Cask。
+- **Linux Homebrew** — 在 macOS 上用 x64 和 ARM64 两组 DEB 目录样本执行模板解包步骤，两种架构的 `ffmpeg`、`ffprobe` 和 `ffplay` 路径及 SHA-256 摘要均匹配。
 
 | 平台 | 已验证内容 | 验证范围限制 |
 | --- | --- | --- |
 | macOS v2.0.1 [`007b347d`](https://github.com/SELFEMO/privacy_watermark_codec/commit/007b347d5ecfb6fe561319fd613074aafdbf44aa) | 在 Apple 芯片上分别挂载两份 DMG。复制应用后，ARM64 版原生启动，x64 版通过 Rosetta 启动。诊断页显示三项工具均来自对应应用的 `Contents/Resources`，摘要匹配。 | 尚未在 Intel Mac 真机上验证 |
 | Windows v2.0.1 | 在 Windows 11 x64 上生成 x64 和 ARM64 两份 NSIS，静态核对各自应用和三项工具的架构。x64 开发版已显示主窗口。 | 未运行 x64 安装程序。ARM64 真机安装和启动尚未验证。 |
+| Linux x64 Homebrew Cask v2.0.1 | 2026-12-25 在 Ubuntu 26.04.1 上用 Homebrew 7.0.22 安装并通过桌面入口启动。GTK 加载图标，三项工具均从 Cask 目录执行，[诊断页与文件 SHA-256 一致](https://github.com/SELFEMO/privacy_watermark_codec/blob/main/VALIDATION.md#linux-x64-homebrew-cask-201)。 | 未验证 ARM64 真机、跨版本升级、Cask 卸载或媒体编解码。 |
 | Linux x64 AppImage v2.0.1 | 在 Ubuntu 26.04 x64 上打包并启动，验证了 FFmpeg 摘要、GStreamer `appsink` 和 GTK 键盘无障碍修复。 | 仅覆盖该主机和格式 |
 | Linux DEB 和 RPM | 既有记录覆盖 x64 DEB 安装启动、x64 RPM 本地转换安装后启动，以及在 Ubuntu 26.04 x64 上交叉构建 ARM64 安装包。 | 原生 RPM 发行版和 ARM64 真机仍待验证。这些记录不能证明 v2.0.1 的运行结果。 |
 

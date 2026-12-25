@@ -59,6 +59,8 @@ codesign --verify --deep --strict --verbose=2 "/Applications/Privacy Watermark C
 
 在 Linux 上，Homebrew 使用 `ar` 和 `tar` 解开 DEB。应用依赖系统的 GTK 3 和 WebKitGTK 4.1 运行库。模板会保留 Cask 解包目录内的 `usr/lib/Privacy Watermark Codec/vendor/ffmpeg/`。在**诊断**中，工具路径应指向该目录下与应用架构对应的 `linux_x64/` 或 `linux_arm64/`。
 
+**Linux x64 实机记录** — [2.0.1 安装验证](https://github.com/SELFEMO/privacy_watermark_codec/blob/main/VALIDATION.md#linux-x64-homebrew-cask-201)覆盖 Ubuntu 26.04.1 上的桌面启动、图标加载和三项媒体工具校验。从系统 DEB 切换时，先退出应用并用原包管理器移除旧包，再执行下方第一条命令。只有已由 Homebrew 安装的 Cask 才能用 `brew upgrade --cask` 升级。
+
 下面三行依次用于**安装**、**升级**和**卸载**，按需执行一行。后续操作请沿用同一包管理器。
 
 ```sh

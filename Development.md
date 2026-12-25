@@ -144,12 +144,13 @@ privacy-watermark-codec-linux-x64.deb
 The packaging checks for [`86901e6`](https://github.com/SELFEMO/privacy_watermark_codec/commit/86901e685fb94a092e15d22718841ca5fa717fdc) covered two changes. See the [platform records](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/README.md#current-validation-status) and [earlier media tests](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/VALIDATION.md) for the versions and environments tested separately.
 
 - **macOS DMGs** — Both ARM64 and x64 builds completed with the temporary directory on a separate APFS volume. Both compressed images passed the mounted app checks.
-- **Linux Homebrew** — The template’s extraction steps ran on macOS with sample x64 and ARM64 DEB layouts. The paths and SHA-256 digests of `ffmpeg`, `ffprobe` and `ffplay` matched for both architectures. Installing the Cask on Linux remains unverified.
+- **Linux Homebrew** — The template’s extraction steps ran on macOS with sample x64 and ARM64 DEB layouts. The paths and SHA-256 digests of `ffmpeg`, `ffprobe` and `ffplay` matched for both architectures.
 
 | Platform | What was checked | Coverage limits |
 | --- | --- | --- |
 | macOS v2.0.1 [`007b347d`](https://github.com/SELFEMO/privacy_watermark_codec/commit/007b347d5ecfb6fe561319fd613074aafdbf44aa) | Both DMGs were mounted on Apple silicon. The copied apps launched natively for ARM64 and through Rosetta for x64. Diagnostics showed all three tools under each app’s `Contents/Resources` with matching hashes. | No native Intel Mac check |
 | Windows v2.0.1 | Windows 11 x64 produced x64 and ARM64 NSIS installers. Static checks confirmed the CPU of each app and all three tools. The x64 development build displayed the main window. | The x64 installer was not run. ARM64 installation and launch on hardware remain unverified. |
+| Linux x64 Homebrew Cask v2.0.1 | On 2026-12-25, Homebrew 7.0.22 installed the release on Ubuntu 26.04.1. The desktop entry launched the app, GTK loaded its icon, and all three tools ran from the Cask directory. [Diagnostics matched the file hashes](https://github.com/SELFEMO/privacy_watermark_codec/blob/main/VALIDATION.md#linux-x64-homebrew-cask-201). | ARM64 hardware, upgrades, Cask removal and media processing were outside this check. |
 | Linux x64 AppImage v2.0.1 | Built and launched on Ubuntu 26.04 x64. Checks covered FFmpeg hashes, GStreamer `appsink` and the GTK keyboard accessibility fix. | Applies to this host and format |
 | Linux DEB and RPM | Earlier records cover x64 DEB installation and launch, an x64 RPM launch after local conversion and installation, and ARM64 cross-builds on Ubuntu 26.04 x64. | Native RPM distribution and ARM64 hardware checks remain open. These records do not establish v2.0.1 runtime results. |
 
