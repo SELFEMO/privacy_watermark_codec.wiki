@@ -1,8 +1,8 @@
-[Home](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  **English**  ·  [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Development-zh-CN)  ·  v2.0.1
+[Home](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  **English**  ·  [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Development-zh-CN)  ·  [v2.0.1](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1)  /  [main · `bea1e6d`](https://github.com/SELFEMO/privacy_watermark_codec/tree/bea1e6d0b7db7351ad60f065514a369a3fb55f45)
 
 # Development and releases
 
-This guide uses the [v2.0.1 source at `86901e6`](https://github.com/SELFEMO/privacy_watermark_codec/tree/86901e685fb94a092e15d22718841ca5fa717fdc) on `main`. The desktop app, the [Wiki](https://github.com/SELFEMO/privacy_watermark_codec/wiki) and the [Homebrew tap](https://github.com/SELFEMO/homebrew-tap) have separate Git histories. Only the application checkout is needed for a local build.
+This page follows [`main` at `bea1e6d`](https://github.com/SELFEMO/privacy_watermark_codec/tree/bea1e6d0b7db7351ad60f065514a369a3fb55f45). It still declares app version 2.0.1. The [published v2.0.1 installers](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1) came from [`86901e6`](https://github.com/SELFEMO/privacy_watermark_codec/tree/86901e685fb94a092e15d22718841ca5fa717fdc). A build of this checkout uses different media tools. The app, [Wiki](https://github.com/SELFEMO/privacy_watermark_codec/wiki) and [Homebrew tap](https://github.com/SELFEMO/homebrew-tap) have separate Git histories.
 
 ## Follow a request
 
@@ -19,53 +19,52 @@ flowchart TD
 
 | Question | Start with |
 | --- | --- |
-| How does an action become a request? | [App.vue](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/src/App.vue) handles imports, [useMediaTasks.ts](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/src/useMediaTasks.ts) manages jobs and [ipc.ts](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/src/ipc.ts) calls Tauri. |
-| Where do files go? | [commands.rs](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/src-tauri/src/commands.rs) stages outputs, [storage.rs](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/src-tauri/src/storage.rs) manages work directories and [evidence.rs](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/src-tauri/src/evidence.rs) records results. |
-| Where does video differ? | [video.rs](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/src-tauri/src/video.rs) handles frames and alignment. [ffmpeg.rs](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/src-tauri/src/ffmpeg.rs) selects and verifies the tools. |
-| How does recovery work? | Start at [watermark-core](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/crates/watermark-core/src/lib.rs), independent of Tauri. |
+| How does an action become a request? | [App.vue](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/src/App.vue) handles imports, [useMediaTasks.ts](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/src/useMediaTasks.ts) manages jobs and [ipc.ts](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/src/ipc.ts) calls Tauri. |
+| Where do files go? | [commands.rs](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/src-tauri/src/commands.rs) stages outputs, [storage.rs](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/src-tauri/src/storage.rs) manages work directories and [evidence.rs](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/src-tauri/src/evidence.rs) records results. |
+| Where does video differ? | [video.rs](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/src-tauri/src/video.rs) handles frames and alignment. [ffmpeg.rs](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/src-tauri/src/ffmpeg.rs) selects and verifies the tools. |
+| How does recovery work? | Start at [watermark-core](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/crates/watermark-core/src/lib.rs), independent of Tauri. |
 
 ## Run this revision
 
-Install Git with Git LFS, Rust with Cargo, Node.js with npm and the [Tauri native prerequisites](https://v2.tauri.app/start/prerequisites/). The locked Vite version requires Node.js `^20.19.0 || >=22.12.0`. Use Command Prompt (`cmd.exe`) on Windows. The detached checkout pins the revision documented here. Omit that line to follow the branch tip.
+Install Git, Git LFS, Rust with Cargo, Node.js with npm and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for the host. Use Node.js 22.12+ or 24, and Command Prompt (`cmd.exe`) on Windows. On Linux, [install the native dependencies](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/LINUX_BUILD.md#prepare-the-host) first. Omit the detached checkout if you want the tip of `main`.
 
 ```sh
 git lfs install
 git clone --branch main https://github.com/SELFEMO/privacy_watermark_codec.git
 cd privacy_watermark_codec
-git switch --detach 86901e685fb94a092e15d22718841ca5fa717fdc
+git switch --detach bea1e6d0b7db7351ad60f065514a369a3fb55f45
 git lfs pull
 npm ci
 npm run desktop:dev
 ```
 
-[package.json](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/package.json) allows the install script for `esbuild@0.28.1` and denies it for `fsevents` via `allowScripts`. If npm prompts about scripts, check the package and version against that list before granting permission.
+[package.json](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/package.json) allows the install script for `esbuild@0.28.1` and denies it for `fsevents` via `allowScripts`. If npm prompts about scripts, check the package and version against that list before granting permission.
 
 `desktop:dev` checks Cargo and project files, generates the FFmpeg manifest and launches Vite with Tauri. Use the printed URL if `127.0.0.1:1420` is busy. `npm run dev` alone serves the frontend. On Linux, normal exit removes temporary desktop entries and icons. Use `npm run linux:desktop:cleanup` if an interrupted session leaves them behind.
 
 ## Prepare FFmpeg
 
-Prepare `ffmpeg` and `ffprobe` for **each target** in `src-tauri/vendor/ffmpeg/<platform>/`. Use `windows_x64`, `windows_arm64`, `macos_x64`, `macos_arm64`, `linux_x64` or `linux_arm64`. Windows tools end in `.exe`. Check execute permissions on macOS and Linux. Video processing uses those two tools. Keep `ffplay` alongside them when the manifest lists it so **Diagnostics** can check all three.
+**Building the app from this revision does not require recompiling FFmpeg.** Git LFS supplies the twelve native executables and the [shared source archive](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FFmpeg#get-the-matching-source). For a checkout that already has the ordinary Git files, this narrower download covers all six targets.
 
-The [manifest generator](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/scripts/generate-ffmpeg-manifest.mjs) can copy missing host tools from `PATH` when both are available. Cross-builds need target binaries. Release builds reject Git LFS pointers, incorrect executable formats and wrong architectures. After deliberately replacing trusted binaries, run `npm run ffmpeg:manifest`. Investigate unexpected changes before regenerating hashes.
+```sh
+git lfs pull --include="src-tauri/vendor/ffmpeg/self-built/**,src-tauri/vendor/ffmpeg/source/ffmpeg-corresponding-source-8.1.4.tar.xz" --exclude=""
+```
 
-Quit the development app before launching an installed copy so the single-instance guard does not reopen the development window. Open **Diagnostics → Refresh** and compare the platform, actual paths and expected and actual SHA-256 values. The overall status covers `ffmpeg` and `ffprobe`. Check `ffplay` separately when bundled. [Runtime lookup](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/src-tauri/src/ffmpeg.rs) uses the build mode and target CPU. A packaged app does not search the checkout, working directory or system `PATH` for missing tools.
+- **Development** reads `src-tauri/vendor/ffmpeg/self-built/<platform>/`. If that directory is absent, it can use the original tools in `src-tauri/vendor/ffmpeg/<platform>/`. A directory containing only LFS pointers needs an LFS pull. `npm run ffmpeg:manifest` refreshes the development manifest for the host.
+- **Packaging** selects the target’s registered `ffmpeg` and `ffprobe` without consulting the system PATH. The installer excludes `ffplay` and the source archive. The [generator](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/scripts/generate-ffmpeg-manifest.mjs) checks the target binary format, CPU, configuration and SHA-256 against the distribution record and checks the license files. [Source verification](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/scripts/ffmpeg/sources.mjs) requires the local archive, lock, recipes and recorded materials.
+- **Running an installed app** needs neither Git LFS nor the source archive. See [Diagnostics, paths and licenses](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FFmpeg). Quit other copies before checking to avoid reopening a different build.
 
-| Environment | Expected resource location |
-| --- | --- |
-| Tauri development | `src-tauri/vendor/ffmpeg/<platform>/` in the checkout |
-| Windows installer | `vendor/ffmpeg/<platform>/` under the installed app directory |
-| macOS app | `Privacy Watermark Codec.app/Contents/Resources/vendor/ffmpeg/<platform>/` |
-| Linux DEB or RPM | `/usr/lib/Privacy Watermark Codec/vendor/ffmpeg/<platform>/` |
-| Linux Homebrew Cask | `usr/lib/Privacy Watermark Codec/vendor/ffmpeg/<platform>/` relative to the Cask staging directory |
-| Linux AppImage | Tools restored from `.pwcbin` into `PrivacyWatermarkCodecData/ffmpeg-cache/<platform>/` under the [writable data directory](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Privacy-and-Storage) |
-
-The [Linux Cask extraction steps](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/.github/homebrew/privacy-watermark-codec.rb.in#L27-L36) preserve the DEB layout. The executable stays at `usr/bin/privacy-watermark-codec`. Under `usr/lib/Privacy Watermark Codec/vendor/ffmpeg/`, the app reads `manifest.json` and uses the tools in `linux_x64/` or `linux_arm64/` for its target CPU.
-
-An Intel Mac app under Rosetta uses `macos_x64` even on Apple silicon.
+To check one target without packaging the desktop app, run `npm run ffmpeg:manifest:strict -- --target-platform windows_arm64 --bundle-manifest-dir target/.tauri/ffmpeg/windows_arm64`. Replace both occurrences of the target key together. The packaging commands run the strict checks automatically and leave `src-tauri/vendor/ffmpeg/manifest.json` unchanged.
 
 ## Build for distribution
 
-Save existing installers elsewhere. The [release script](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/scripts/build-release.mjs) normally clears `release/` and retains compilation caches. Run commands at the project root on the matching OS. `npm run desktop:build` produces the first entry in your platform’s table for the host CPU. Dual builds keep the first set while building the second.
+Run the command for your build host in the project root. [Available scripts](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/package.json) include one dual-architecture command per OS. There is no `desktop:build:all` command. `npm run desktop:build` defaults to the host CPU. Save earlier installers before you build because the [packaging script](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/scripts/build-release.mjs) normally clears `release/`. Each dual build keeps the first target while building the second.
+
+| Build host | Command | Files in `release/` |
+| --- | --- | --- |
+| Windows x64 | `npm run desktop:build:windows:all` | x64 and ARM64 NSIS · 2 EXEs |
+| macOS | `npm run desktop:build:macos:all` | ARM64 and Intel · 2 APPs and 2 DMGs |
+| Linux x64 | `npm run desktop:build:linux:all` | x64 and ARM64 · 2 DEBs and 2 RPMs |
 
 ### Windows
 
@@ -74,16 +73,15 @@ On x64, select Desktop development with C++ in Visual Studio Build Tools, MSVC x
 | Command in `cmd.exe` | Output |
 | --- | --- |
 | `npm run desktop:build:windows` | NSIS for the host architecture |
-| `npm run desktop:build:windows:all` | x64 then ARM64, NSIS only |
 | `npm run tauri:build:windows:all` | NSIS + MSI for one host architecture |
 | `npm run tauri:build:windows:msi:x64` | x64 MSI only. Use `:arm64` instead for ARM64 |
 
 Each target has its own build directory, `target/.tauri/ffmpeg/windows_x64/` or `target/.tauri/ffmpeg/windows_arm64/`.
 
-- `manifest.json` describes one target. For an ARM64 cross-build on x64, the generator reads the version, build flags and license from the ARM64 binary without launching it on the build host.
-- `resources.json` maps the target tools and manifest into the installer. The [release script](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/scripts/build-release.mjs) passes this file to Tauri with `--config`. Both NSIS and MSI install the selected manifest as `vendor/ffmpeg/manifest.json`.
+- `manifest.json` records the target pair. Cross-builds check its architecture and embedded build flags without running the target tools.
+- `resources.json` maps the target tools and manifest into the installer. The [release script](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/scripts/build-release.mjs) passes this file to Tauri with `--config`. Both NSIS and MSI install the selected manifest as `vendor/ffmpeg/manifest.json`.
 
-Windows release builds preserve local edits to `src-tauri/vendor/ffmpeg/manifest.json`. Both `npm run desktop:dev` and `npm run ffmpeg:manifest` refresh that source manifest for the host.
+For MSI and NSIS together, run `npm run tauri:build:windows:all:x64` or `npm run tauri:build:windows:all:arm64`. Each command handles one CPU.
 
 ### macOS
 
@@ -93,42 +91,62 @@ For both targets run `rustup target add aarch64-apple-darwin x86_64-apple-darwin
 | --- | --- |
 | `npm run desktop:build:macos` | APP + DMG for the host architecture |
 | `npm run tauri:build:macos` | Host APP only |
-| `npm run desktop:build:macos:all` | ARM64 then x64, one APP + DMG pair per CPU |
 
-The script copies the target’s tools to a temporary directory, preserves valid upstream signatures and signs unsigned copies before generating the manifest there. It signs the app ad hoc, verifies it, creates a writable image, uses Finder to lay out the bilingual installer and compresses it. It mounts the result read-only to recheck signatures, CPU and runtime hashes.
+The script stages a copy of the target pair, signs any unsigned tools and calculates the runtime digests. It checks signatures and CPU support in the app, including the bundled Mach-O components. For a background build that leaves Finder closed, use `npm run tauri:build:macos:arm64` followed by `npm run tauri:build:macos:x64 -- --keep-release`. These commands produce APPs only.
 
-After ejecting the image, it [copies the verified DMG](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/scripts/build-release.mjs#L630-L637) to the build output. The temporary directory and build output can be on different volumes. Inspect both layouts in Finder before publishing.
+For DMGs, the script stages the background, volume icon and Applications link before sizing the image. It briefly opens Finder to save the layout, applies the volume icon, compresses the image and mounts it read-only for verification. The verified DMG can be copied to a different volume.
 
 ### Linux
 
-The Linux build guide covers dependencies, package inspection and runtime checks in [English](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/LINUX_BUILD.md) and [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/LINUX_BUILD.zh-CN.md). Linux builds refresh `src-tauri/vendor/ffmpeg/manifest.json`, temporarily select the target’s tools in `tauri.conf.json` and restore the configuration after packaging.
+See the [English](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/LINUX_BUILD.md) or [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/LINUX_BUILD.zh-CN.md) Linux build guide for host packages, cross-compilation and [package inspection](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/LINUX_BUILD.md#package-inspection). Linux uses `target/.tauri/ffmpeg/<platform>/manifest.json` and `resources.json` to select the target resources. It passes the configuration to Tauri without editing `tauri.conf.json`.
 
 | Command | Output |
 | --- | --- |
 | `npm run desktop:build:linux` | Host DEB + RPM |
 | `npm run desktop:build:linux:x64` or `npm run desktop:build:linux:arm64` | DEB + RPM for the selected CPU |
-| `npm run desktop:build:linux:all` | x64 then ARM64, four DEB/RPM packages |
 | `npm run tauri:build:linux` | Host DEB + RPM, then optional AppImage |
 | `npm run tauri:build:linux:x64:all` or `npm run tauri:build:linux:arm64:all` | DEB, RPM and optional AppImage on a matching host |
 | `npm run tauri:build:linux:appimage -- --keep-release` | Host AppImage. Keeps other packages and replaces any file of the same name |
 
 **DEB and RPM** are the default installers and skip AppImage tools. For ARM64 cross-builds on Ubuntu 26.04 x64, run `rustup target add aarch64-unknown-linux-gnu` then `bash scripts/prepare-linux-arm64.sh`. Keep the compiler and sysroot under `temp/linux-arm64/`.
 
-**AppImage** packaging runs target programs, so use a matching Linux host. When building all formats, an AppImage failure leaves completed installers available. A standalone AppImage build reports the failure directly. The script temporarily encodes the tools as `.pwcbin` to protect them from linuxdeploy and restores the originals after packaging.
+**AppImage** must be built on a host matching the target CPU. Append it with `--keep-release`. A multi-format build keeps completed DEB/RPM packages if this optional stage fails. The standalone command reports the failure. The script generates `.pwcbin` copies in the build directory so linuxdeploy leaves the original FFmpeg executables intact.
 
-- On Ubuntu install `patchelf binutils file dpkg-dev patch ninja-build gstreamer1.0-tools gstreamer1.0-plugins-base`. [Tauri configuration](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/src-tauri/tauri.conf.json) enables `bundleMediaFramework`. If `appsink` is missing, run `gst-inspect-1.0 appsink` on the host and check for `usr/lib/gstreamer-1.0/libgstapp.so` in the image.
-- Only native AppImage builds with host `libgtk-3-0t64` exactly `3.24.52-0ubuntu1` use the [GTK keyboard accessibility fix](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/scripts/prepare-appimage-gtk.sh). The script builds a private library for the image and leaves host GTK and accessibility settings unchanged.
+- On Ubuntu install `patchelf binutils file dpkg-dev gpgv patch ninja-build gstreamer1.0-tools gstreamer1.0-plugins-base`. [Tauri configuration](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/src-tauri/tauri.conf.json) enables `bundleMediaFramework`. If `appsink` is missing, run `gst-inspect-1.0 appsink` on the host and check for `usr/lib/gstreamer-1.0/libgstapp.so` in the image.
+- Only native AppImage builds with host `libgtk-3-0t64` exactly `3.24.52-0ubuntu1` use the [GTK keyboard accessibility fix](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/scripts/prepare-appimage-gtk.sh). The script builds a private library for the image and leaves host GTK and accessibility settings unchanged. The [uploader key](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/scripts/gtk-3.24.52-0ubuntu1.asc) verifies the GTK `.dsc` before extraction. The [linuxdeploy patch](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/scripts/linuxdeploy.patch) locates GIO modules for the build architecture.
 - `npm run tauri:build:linux:appimage:prefetch` downloads packaging helpers. The first GTK build still needs network access. Later builds reuse `target/.tauri/gtk-3.24.52-e6372d29/<arch>/libgtk-3.so.0` (`x64` or `arm64`). `npm run clean` and `npm run clean:rust` clear this cache. `npm run clean:release` preserves it.
 
 ### Clean builds
 
 Preview with `npm run desktop:build:clean -- --dry-run`. Without `--dry-run` the workflow cleans build caches and `release/`, runs `npm install --registry=https://registry.npmmirror.com` and builds. `npm run desktop:dev:clean` follows the same steps for development startup.
 
+## Rebuild the media tools
+
+Only maintainers replacing the bundled tools need this step. The [recipe](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/scripts/ffmpeg/README.md) runs in Bash on Apple silicon. Prepare Xcode command line tools, the macOS SDK, Node.js, Python 3, pkg-config, NASM, Meson, Ninja and tar with XZ support. Use a separate checkout for this work. The registration command replaces a target’s saved pair and build record.
+
+```bash
+npm run ffmpeg:fetch
+bash scripts/ffmpeg/cross.sh fetch
+for platform in macos_arm64 macos_x64 windows_x64 windows_arm64 linux_x64 linux_arm64
+do
+  bash scripts/ffmpeg/build.sh "$platform" || exit 1
+  npm run ffmpeg:install -- "$platform" || exit 1
+done
+npm run ffmpeg:archive
+```
+
+The [source lock](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/scripts/ffmpeg/sources.lock.json) covers FFmpeg 8.1.4, x264, dav1d 1.5.5, zlib 1.4 and runtime sources. The [cross toolchains](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/scripts/ffmpeg/cross.sh) use LLVM-MinGW for Windows and Zig with musl for Linux. Apple Clang builds the Mac targets. The build disables networking, external library autodetection and `ffplay`.
+
+To rebuild from the [corresponding source archive](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FFmpeg#get-the-matching-source), extract it, retain `temp/ffmpeg/sources/` and `temp/ffmpeg/runtime-sources/` and run the build command for your target. The included inputs replace the source fetch. Prepare the toolchains separately. Outputs go to `temp/ffmpeg/out/<platform>/`. Use `ffmpeg:install` and `ffmpeg:archive` only in the application repository.
+
+The manual [Build bundled FFmpeg workflow](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/.github/workflows/ffmpeg.yml) builds the six tool pairs, prepares an archive and defines native media checks. Desktop installers have separate build commands.
+
 ## Publish a stable release and update the Cask
 
-1. Align npm, the Rust app, `watermark-core` and Tauri versions. For version `2.0.1`, the stable release tag would be `release-v2.0.1`. The [Windows workflow](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/.github/workflows/release.yml) relies on `npm run tauri:build` to generate the target manifest, skipping the separate `ffmpeg:manifest` step. It uploads an x64 Actions artifact. Attach installers to Releases separately.
-2. Set `HOMEBREW_TAP_TOKEN` in the app repository’s Actions secrets. Restrict Contents read/write access to the tap and allow pushes to its `main` branch.
-3. Upload these four files under their original names to a draft. Wait for GitHub to report a SHA-256 digest for each before publishing.
+1. Choose a new version. Align npm, the Rust app, `watermark-core` and Tauri before using the `release-vX.Y.Z` tag. [v2.0.1](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1) is already published. The [Windows tag workflow](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/.github/workflows/release.yml) uploads an x64 Actions artifact. Attach installers to the release separately.
+2. Create the draft for the tag. For builds using the project’s own FFmpeg, upload the file named in [bundle.json](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/src-tauri/vendor/ffmpeg/source/bundle.json) alongside the installers. Include its exact name in the release notes. On this revision the file is `ffmpeg-corresponding-source-8.1.4.tar.xz`.
+3. With GitHub CLI authenticated, run `npm run ffmpeg:check-release -- release-vX.Y.Z` using the actual tag. The [check](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/scripts/ffmpeg/check-release.mjs) requires an unpublished stable draft. It compares the local archive and tagged metadata with the uploaded name, state and SHA-256. It does not publish the draft.
+4. For Homebrew, configure `HOMEBREW_TAP_TOKEN` in the application repository with Contents read/write permission on the tap and permission to push to its `main` branch. Upload all four files below under their original names. Wait for GitHub to provide each digest before publishing.
 
 ```text
 privacy-watermark-codec-macos-arm64.dmg
@@ -137,22 +155,30 @@ privacy-watermark-codec-linux-arm64.deb
 privacy-watermark-codec-linux-x64.deb
 ```
 
-4. The [Homebrew workflow](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/.github/workflows/homebrew.yml) uses the [Cask template on the default branch](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/.github/workflows/homebrew.yml#L26-L30). It skips prereleases, checks the tagged Tauri version and four digests, then updates only `Casks/privacy-watermark-codec.rb`. Missing assets leave the previous Cask in place. After uploading missing files, run **Actions → Update Homebrew Cask → Run workflow** on the default branch with the published `release_tag`. Downgrades and changes to pinned digests are rejected. Publish corrected packages under a new patch version.
+5. After publication, the [Homebrew workflow](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/.github/workflows/homebrew.yml) uses the [Cask template on the default branch](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/.github/workflows/homebrew.yml#L26-L30). It skips prereleases, checks the tagged Tauri version and four digests, then updates only `Casks/privacy-watermark-codec.rb`. Missing assets leave the previous Cask in place. After uploading missing files, run **Actions → Update Homebrew Cask → Run workflow** on the default branch with the published `release_tag`. Downgrades and changes to pinned digests are rejected. Publish corrected packages under a new patch version.
 
 ## Platform verification records
 
-The packaging checks for [`86901e6`](https://github.com/SELFEMO/privacy_watermark_codec/commit/86901e685fb94a092e15d22718841ca5fa717fdc) covered two changes. See the [platform records](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/README.md#current-validation-status) and [earlier media tests](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/VALIDATION.md) for the versions and environments tested separately.
+For new Mac builds, inspect `Contents/Resources/vendor/ffmpeg/` inside each APP. Expect only the matching pair under `macos_arm64` for Apple silicon or `macos_x64` for Intel. The Rosetta run recorded below applies to an earlier build.
 
-- **macOS DMGs** — Both ARM64 and x64 builds completed with the temporary directory on a separate APFS volume. Both compressed images passed the mounted app checks.
-- **Linux Homebrew** — The template’s extraction steps ran on macOS with sample x64 and ARM64 DEB layouts. The paths and SHA-256 digests of `ffmpeg`, `ffprobe` and `ffplay` matched for both architectures.
+The following [Windows](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/VALIDATION.md#windows-nsis-2026-12-25) and [Linux](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/VALIDATION.md#linux-2026-12-25) checks on 2026-12-25 used local builds with the project’s FFmpeg 8.1.4. Both still reported version 2.0.1. The recorded file hashes apply to those local builds.
+
+| Target | Observed result | Limit |
+| --- | --- | --- |
+| Windows x64 NSIS | Installed on Windows 11 with WebView2. With empty process PATH and restricted WebView2 networking, encoded and decoded 12 frames, located missing frame 6 and deleted a newly generated key. | The test covered the app after installation. |
+| Windows ARM64 NSIS | Cross-built on x64. The app and both tools matched ARM64 and the tool digests matched the manifest. | No native ARM64 run. |
+| Linux x64 DEB and RPM | On Ubuntu 26.04.1, the DEB and a converted RPM completed offline video processing and located missing frame 4 of 10. | Native installation on an RPM distribution remains unverified. |
+| Linux x64 AppImage | Both FUSE-mounted and extracted runs processed the video offline. The mounted run reused verified cache files and restored a changed `ffprobe`. | Normal desktop FUSE authorization was outside this check. |
+| Linux ARM64 DEB and RPM | Cross-built and checked the AArch64 executables and hashes. | No ARM64 device run or ARM64 AppImage test. |
+
+### Earlier builds and the published Cask
+
+The earlier [`86901e6`](https://github.com/SELFEMO/privacy_watermark_codec/tree/86901e685fb94a092e15d22718841ca5fa717fdc) packaging checks covered cross-volume DMG creation and Linux Cask extraction from x64 and ARM64 DEB samples. The [platform records](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/README.md#current-validation-status) distinguish previous builds from the newer tests. The following checks used the earlier three-tool layout.
 
 | Platform | What was checked | Coverage limits |
 | --- | --- | --- |
 | macOS v2.0.1 [`007b347d`](https://github.com/SELFEMO/privacy_watermark_codec/commit/007b347d5ecfb6fe561319fd613074aafdbf44aa) | Both DMGs were mounted on Apple silicon. The copied apps launched natively for ARM64 and through Rosetta for x64. Diagnostics showed all three tools under each app’s `Contents/Resources` with matching hashes. | No native Intel Mac check |
-| Windows v2.0.1 | Windows 11 x64 produced x64 and ARM64 NSIS installers. Static checks confirmed the CPU of each app and all three tools. The x64 development build displayed the main window. | The x64 installer was not run. ARM64 installation and launch on hardware remain unverified. |
-| Linux x64 Homebrew Cask v2.0.1 | On 2026-12-25, Homebrew 7.0.22 installed the release on Ubuntu 26.04.1. The desktop entry launched the app, GTK loaded its icon, and all three tools ran from the Cask directory. [Diagnostics matched the file hashes](https://github.com/SELFEMO/privacy_watermark_codec/blob/main/VALIDATION.md#linux-x64-homebrew-cask-201). | ARM64 hardware, upgrades, Cask removal and media processing were outside this check. |
-| Linux x64 AppImage v2.0.1 | Built and launched on Ubuntu 26.04 x64. Checks covered FFmpeg hashes, GStreamer `appsink` and the GTK keyboard accessibility fix. | Applies to this host and format |
-| Linux DEB and RPM | Earlier records cover x64 DEB installation and launch, an x64 RPM launch after local conversion and installation, and ARM64 cross-builds on Ubuntu 26.04 x64. | Native RPM distribution and ARM64 hardware checks remain open. These records do not establish v2.0.1 runtime results. |
+| Linux x64 Homebrew Cask v2.0.1 | On 2026-12-25, Homebrew 7.0.22 installed the release on Ubuntu 26.04.1. The desktop entry launched the app, GTK loaded its icon, and all three tools ran from the Cask directory. [Diagnostics matched the file hashes](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/VALIDATION.md#linux-x64-homebrew-cask-201). | ARM64 hardware, upgrades, Cask removal and media processing were outside this check. |
 
 ---
 

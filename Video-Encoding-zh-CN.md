@@ -1,4 +1,4 @@
-[首页](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  [English](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Video-Encoding)  ·  **简体中文**  ·  v2.0.1
+[首页](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  [English](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Video-Encoding)  ·  **简体中文**  ·  [v2.0.1](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1)  /  [main · `bea1e6d`](https://github.com/SELFEMO/privacy_watermark_codec/tree/bea1e6d0b7db7351ad60f065514a369a3fb55f45)
 
 # 视频编码
 
@@ -6,7 +6,7 @@
 
 ## 开始前
 
-1. 打开语言切换按钮旁的 **诊断**，确认显示 **运行时可用**。视频任务启动前会校验 `ffmpeg` 和 `ffprobe`。若校验失败，请先[核对工具的实际路径和摘要](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Features-zh-CN#检查视频工具)，再按[常见问题](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FAQ-zh-CN#视频与-ffmpeg)排查。
+1. 打开**诊断**，确认显示**运行时可用**。应用在处理本地视频前会校验内置的 `ffmpeg` 和 `ffprobe`，断网后仍可使用，无需另装 FFmpeg。可查看[工具版本和路径](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FFmpeg-zh-CN)，或按[常见问题](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FAQ-zh-CN#视频与-ffmpeg)排查校验失败。
 2. 可选 MP4、MOV、MKV、AVI、WebM。抽出的每帧须符合[图片编码](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Image-Encoding-zh-CN)的尺寸和容量要求。编解码时单个视频累计最多 **16,588,800,000 像素**。分辨率固定时按宽 × 高 × 帧数计算，相当于 1920 × 1080 的 8,000 帧，或 3840 × 2160 的 2,000 帧。超限时缩短片段或降低分辨率。
 3. 工作盘要能容纳抽取的源帧、写入水印的帧和成品回读帧。另为目标目录中的 MP4 预留空间。两者可能位于不同磁盘。
 

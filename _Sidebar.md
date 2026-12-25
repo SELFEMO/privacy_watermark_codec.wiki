@@ -1,9 +1,12 @@
-**[Privacy Watermark Codec · v2.0.1](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)**
+**[Privacy Watermark Codec](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)**
+
+[v2.0.1 · 正式版](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1) · [main · `bea1e6d`](https://github.com/SELFEMO/privacy_watermark_codec/tree/bea1e6d0b7db7351ad60f065514a369a3fb55f45)
 
 ### Get started · 开始使用
 
 - [First watermark](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Getting-Started) · [快速开始](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Getting-Started-zh-CN)
 - [Install or remove the app](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Installation) · [安装与卸载](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Installation-zh-CN)
+- [FFmpeg and source](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FFmpeg) · [FFmpeg 与源码](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FFmpeg-zh-CN)
 - [Features and file formats](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Features) · [功能与格式](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Features-zh-CN)
 
 ### Encode · 写入水印

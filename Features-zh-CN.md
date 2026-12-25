@@ -1,4 +1,4 @@
-[首页](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  [English](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Features)  ·  **简体中文**  ·  v2.0.1
+[首页](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  [English](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Features)  ·  **简体中文**  ·  [v2.0.1](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1)  /  [main · `bea1e6d`](https://github.com/SELFEMO/privacy_watermark_codec/tree/bea1e6d0b7db7351ad60f065514a369a3fb55f45)
 
 # 功能与格式
 
@@ -14,13 +14,13 @@
 
 ## 检查视频工具
 
-首次打开 **诊断** 时应用会自动检查。点击 **重新检测** 可刷新结果。
+打开**诊断**会自动检查工具，也可点击**重新检测**。[v2.0.1 正式版](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1)可能列出第三项工具 `ffplay`。当前 `main` 安装包只内置 8.1.4 版 `ffmpeg` 和 `ffprobe`。
 
 1. 在 **运行状态** 下核对 **平台** 和 **FFmpeg 构建**。平台取决于启动的应用版本。例如，在 ARM64 电脑上运行 x64 版，应用仍使用 x64 工具。
-2. 在 **二进制与哈希** 中查看每项工具的路径、版本、期望和实际 SHA-256。**来源说明** 介绍工具的提供方式，**路径** 才是应用实际使用的文件位置。
-3. **运行时可用** 表示 `ffmpeg` 和 `ffprobe` 通过检查。若列表中有 `ffplay`，请单独查看它的结果。**许可证与构建参数** 提供 FFmpeg 构建配置和许可证输出。
+2. 在**二进制与哈希**中查看各工具的路径和版本。`main` 构建的**运行时清单 SHA-256** 应与**本机文件 SHA-256** 一致。macOS 补签前的**原件 SHA-256** 可以不同。
+3. **运行时可用**表示两项视频工具通过检查。在 `main` 构建中，打开 **FFmpeg 许可与源码** 可复制源码归档名及摘要，展开**许可文本**可查阅具体条款。详见[离线使用与源码](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FFmpeg-zh-CN)。
 
-例如，Windows x64 安装版的路径应以 `vendor\ffmpeg\windows_x64\ffmpeg.exe` 结尾。Linux AppImage 可能显示[校验过的缓存路径](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Privacy-and-Storage-zh-CN)。其他安装格式的预期路径见[开发与发布](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Development-zh-CN)。
+例如 Windows x64 安装版的路径应以 `vendor\ffmpeg\windows_x64\ffmpeg.exe` 结尾。Linux AppImage 可以显示[已校验的本地缓存路径](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Privacy-and-Storage-zh-CN)。其他格式见[工具运行位置](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FFmpeg-zh-CN#两个工具从哪里运行)。
 
 ## 组织一批文件
 

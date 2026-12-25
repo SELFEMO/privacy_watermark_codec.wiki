@@ -1,4 +1,4 @@
-[Home](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  **English**  ·  [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Decoding-zh-CN)  ·  v2.0.1
+[Home](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  **English**  ·  [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Decoding-zh-CN)  ·  [v2.0.1](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1)  /  [main · `bea1e6d`](https://github.com/SELFEMO/privacy_watermark_codec/tree/bea1e6d0b7db7351ad60f065514a369a3fb55f45)
 
 # Decode and recover
 
@@ -11,7 +11,7 @@ In **Decode**, use the marked copy and its matching credential. You can leave th
 3. Use **Choose key files** to add a shared key or several independent keys, or enter the original Mode C password. Typing a password clears the key list. Adding a key clears the password. For key import errors, see [Keys and passwords](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Key-Management).
 4. Select **Decode and inspect**. Each completed file appears in its input position under **Inspection result**, with 50 entries per page. Starting a fresh batch resets this list.
 
-If you select **Cancel task**, the status changes to **Task cancelled** when processing stops. Completed results stay in the list. An image or video interrupted by [cancellation](https://github.com/SELFEMO/privacy_watermark_codec/blob/86901e685fb94a092e15d22718841ca5fa717fdc/src-tauri/src/commands.rs#L976-L1016) adds no failure to the count. Cancelling a **Deep recovery** retry keeps the file’s previous result.
+If you select **Cancel task**, the status changes to **Task cancelled** when processing stops. Completed results stay in the list. An image or video interrupted by [cancellation](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/src-tauri/src/commands.rs#L976-L1016) adds no failure to the count. Cancelling a **Deep recovery** retry keeps the file’s previous result.
 
 ## Read the findings
 

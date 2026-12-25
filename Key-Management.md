@@ -1,4 +1,4 @@
-[Home](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  **English**  ·  [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Key-Management-zh-CN)  ·  v2.0.1
+[Home](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  **English**  ·  [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Key-Management-zh-CN)  ·  [v2.0.1](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1)  /  [main · `bea1e6d`](https://github.com/SELFEMO/privacy_watermark_codec/tree/bea1e6d0b7db7351ad60f065514a369a3fb55f45)
 
 # Keys and passwords
 
@@ -26,6 +26,8 @@ flowchart TD
 Modes A and B require a key file and keep **Write .key file** checked. Mode C makes it optional and starts with the box checked. For password-only access, clear the box under **Parameters and run**.
 
 Select **Mode C · Custom password** and use at least **12 Unicode scalar values**. Preserve capitalization and spaces. Each batch gets a fresh random salt. Two batches encoded with the same password still have different, noninterchangeable `custom.key` files. Deliver the media, then send the exact password through a separate trusted channel.
+
+**Windows builds from `main`** grant the current user read and delete permissions on newly created `.key` files. The [x64 installation check](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/VALIDATION.md#x64-新生成的密钥文件权限) confirmed that direct deletion worked while writing and appending were denied. The [change](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/crates/watermark-core/src/keyfile.rs) leaves existing keys and the published v2.0.1 installer unchanged.
 
 ## Pair credentials in Decode
 

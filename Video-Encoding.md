@@ -1,4 +1,4 @@
-[Home](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  **English**  ·  [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Video-Encoding-zh-CN)  ·  v2.0.1
+[Home](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  **English**  ·  [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Video-Encoding-zh-CN)  ·  [v2.0.1](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1)  /  [main · `bea1e6d`](https://github.com/SELFEMO/privacy_watermark_codec/tree/bea1e6d0b7db7351ad60f065514a369a3fb55f45)
 
 # Encode videos
 
@@ -6,7 +6,7 @@ Video encoding embeds the text, clip identity and frame position in each frame. 
 
 ## Before starting
 
-1. Open **Diagnostics** beside the language switcher and look for **Runtime ready**. Video tasks verify both `ffmpeg` and `ffprobe` before use. If the check fails, [review the actual paths and hashes](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Features#check-the-video-tools) and follow the [troubleshooting guide](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FAQ#video-and-ffmpeg).
+1. Open **Diagnostics** and check for **Runtime ready**. The app verifies its bundled `ffmpeg` and `ffprobe` before processing local video offline. A separate FFmpeg installation is unnecessary. See [tool versions and paths](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FFmpeg) or [resolve a failed check](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FAQ#video-and-ffmpeg).
 2. Choose MP4, MOV, MKV, AVI or WebM. Each extracted frame must meet the size and capacity requirements for [image encoding](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Image-Encoding). Both encoding and decoding allow at most **16,588,800,000 pixels** across one clip. At constant resolution, multiply width × height × frame count. This allows 8,000 frames at 1920 × 1080 or 2,000 at 3840 × 2160. Shorten the clip or reduce its resolution if it exceeds the limit.
 3. Allow space on the working volume for extracted, marked and verification frames. Reserve space for the MP4 in the output folder as well. These can be different drives.
 

@@ -1,4 +1,4 @@
-[首页](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  [English](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Key-Management)  ·  **简体中文**  ·  v2.0.1
+[首页](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  [English](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Key-Management)  ·  **简体中文**  ·  [v2.0.1](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1)  /  [main · `bea1e6d`](https://github.com/SELFEMO/privacy_watermark_codec/tree/bea1e6d0b7db7351ad60f065514a369a3fb55f45)
 
 # 密钥与密码
 
@@ -26,6 +26,8 @@ flowchart TD
 模式 A 和 B 必须写出密钥，**生成 .key 文件** 始终勾选。模式 C 可选，初始也勾选。若希望只凭密码读取，请在 **参数与执行** 中取消勾选。
 
 选择 **模式 C · 自定义密码**，输入至少 **12 个 Unicode 标量值**的密码。完整保留大小写及空格。每批使用新的随机盐值，即使用同一密码再次编码，两批导出的 `custom.key` 也不可互换。先交付媒体，再通过另一条可信渠道传递原密码。
+
+**从 `main` 构建的 Windows 版**为新生成的 `.key` 文件授予当前用户读取与删除权限。[x64 安装版实测](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/VALIDATION.md#x64-新生成的密钥文件权限)确认可以直接删除，写入和追加均被拒绝。这项[变更](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/crates/watermark-core/src/keyfile.rs)不会修改已有密钥或已发布的 v2.0.1 安装包。
 
 ## 在解码时配对
 

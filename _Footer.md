@@ -1,3 +1,3 @@
-**[Privacy Watermark Codec · 图隐私水印编解码器](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)**　·　[v2.0.1 source · 版本源码](https://github.com/SELFEMO/privacy_watermark_codec/tree/86901e685fb94a092e15d22718841ca5fa717fdc)
+**[Privacy Watermark Codec · 图隐私水印编解码器](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)**　·　[v2.0.1 · `86901e6`](https://github.com/SELFEMO/privacy_watermark_codec/tree/86901e685fb94a092e15d22718841ca5fa717fdc)　·　[main · `bea1e6d`](https://github.com/SELFEMO/privacy_watermark_codec/tree/bea1e6d0b7db7351ad60f065514a369a3fb55f45)　·　[FFmpeg](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FFmpeg) / [许可与源码](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FFmpeg-zh-CN)
 
 [Website · 官网](https://selfemo.github.io/privacy_watermark_codec/)　·　[Releases · 发行版本](https://github.com/SELFEMO/privacy_watermark_codec/releases)　·　[Issues · 反馈](https://github.com/SELFEMO/privacy_watermark_codec/issues)
