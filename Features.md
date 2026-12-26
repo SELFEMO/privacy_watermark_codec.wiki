@@ -1,4 +1,4 @@
-[Home](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  **English**  ·  [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Features-zh-CN)  ·  [v2.0.1](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1)  /  [main · `bea1e6d`](https://github.com/SELFEMO/privacy_watermark_codec/tree/bea1e6d0b7db7351ad60f065514a369a3fb55f45)
+[Home](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  **English**  ·  [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Features-zh-CN)  ·  [v2.0.1 release](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1)  /  [main · v2.0.2 unreleased · `90b1a31`](https://github.com/SELFEMO/privacy_watermark_codec/tree/90b1a31db054966673ab39d1e95436ad8d13b2fb)
 
 # Features and formats
 
@@ -14,11 +14,11 @@ The table lists extensions for file selection and drag and drop inside the app. 
 
 ## Check the video tools
 
-Open **Diagnostics** and select **Refresh** to repeat the automatic check. The [published v2.0.1 build](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1) can list a third tool, `ffplay`. Current `main` packages include only `ffmpeg` and `ffprobe` 8.1.4.
+Open **Diagnostics** and select **Refresh** to repeat the automatic check. The [published v2.0.1 build](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1) can list a third tool, `ffplay`. Packages built from v2.0.2 on `main` include only `ffmpeg` and `ffprobe` 8.1.4.
 
 1. Under **Runtime status**, check **Platform** and **FFmpeg build**. The platform follows the app you launched. An x64 build on an ARM64 computer still uses x64 tools.
-2. In **Binaries and hashes**, check each tool’s path and version. In a `main` build, **Runtime manifest SHA-256** and **Local file SHA-256** should match. A signed macOS copy can have a different **Original SHA-256**.
-3. **Runtime ready** covers both video tools. On `main`, open **FFmpeg license and source** to copy the source archive name and digest or expand **License text**. See [offline use and source](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FFmpeg).
+2. In **Binaries and hashes**, check each tool’s path and version. In v2.0.2, **Runtime manifest SHA-256** and **Local file SHA-256** should match. A signed macOS copy can have a different **Original SHA-256**.
+3. **Runtime ready** covers both video tools. In v2.0.2, open **FFmpeg license and source** to copy the source archive name and digest or expand **License text**. See [offline use and source](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FFmpeg).
 
 An installed Windows x64 app should report a path ending in `vendor\ffmpeg\windows_x64\ffmpeg.exe`. Linux AppImage can show a [verified local cache](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Privacy-and-Storage). See [tool locations](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FFmpeg#where-the-tools-run) for other formats.
 

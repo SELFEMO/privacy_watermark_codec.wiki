@@ -1,4 +1,4 @@
-[首页](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  [English](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Decoding)  ·  **简体中文**  ·  [v2.0.1](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1)  /  [main · `bea1e6d`](https://github.com/SELFEMO/privacy_watermark_codec/tree/bea1e6d0b7db7351ad60f065514a369a3fb55f45)
+[首页](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  [English](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Decoding)  ·  **简体中文**  ·  [正式版 v2.0.1](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1)  /  [main · v2.0.2 待发布 · `90b1a31`](https://github.com/SELFEMO/privacy_watermark_codec/tree/90b1a31db054966673ab39d1e95436ad8d13b2fb)
 
 # 解码与恢复
 
@@ -11,7 +11,7 @@
 3. 点击 **选择密钥文件** 添加一份共享密钥或多份独立密钥，也可输入原来的模式 C 密码。输入密码会清空密钥列表，添加密钥会清空密码。导入密钥时报错请参考[密钥与密码](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Key-Management-zh-CN)。
 4. 点击 **开始解码与检测**。文件处理完就会在 **检测结果** 中按输入位置显示，每页 50 项。重新开始整批解码会重置该列表。
 
-点击 **取消任务** 后，处理停止时会显示 **任务已取消**。已完成的结果会保留，[因取消而中断的图片或视频](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/src-tauri/src/commands.rs#L976-L1016)不计入失败数。取消单个文件的 **深入恢复** 时，该文件仍显示重试前的结果。
+点击 **取消任务** 后，处理停止时会显示 **任务已取消**。已完成的结果会保留，[因取消而中断的图片或视频](https://github.com/SELFEMO/privacy_watermark_codec/blob/90b1a31db054966673ab39d1e95436ad8d13b2fb/src-tauri/src/commands.rs#L976-L1016)不计入失败数。取消单个文件的 **深入恢复** 时，该文件仍显示重试前的结果。
 
 ## 读懂结果
 

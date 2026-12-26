@@ -1,6 +1,7 @@
 **[Privacy Watermark Codec](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)**
 
-[v2.0.1 · 正式版](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1) · [main · `bea1e6d`](https://github.com/SELFEMO/privacy_watermark_codec/tree/bea1e6d0b7db7351ad60f065514a369a3fb55f45)
+[v2.0.1 · Release 正式版](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1)<br>
+[main · v2.0.2 · Unreleased 待发布](https://github.com/SELFEMO/privacy_watermark_codec/tree/90b1a31db054966673ab39d1e95436ad8d13b2fb)
 
 ### Get started · 开始使用
 

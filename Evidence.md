@@ -1,4 +1,4 @@
-[Home](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  **English**  ·  [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Evidence-zh-CN)  ·  [v2.0.1](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1)  /  [main · `bea1e6d`](https://github.com/SELFEMO/privacy_watermark_codec/tree/bea1e6d0b7db7351ad60f065514a369a3fb55f45)
+[Home](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  **English**  ·  [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Evidence-zh-CN)  ·  [v2.0.1 release](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1)  /  [main · v2.0.2 unreleased · `90b1a31`](https://github.com/SELFEMO/privacy_watermark_codec/tree/90b1a31db054966673ab39d1e95436ad8d13b2fb)
 
 # Evidence manifests
 
@@ -39,7 +39,7 @@ A mismatch can result from changing metadata alone. For visual differences use [
 
 ## What the backend verifies
 
-The desktop interface has no manifest verification form. Integrations can call the [Tauri command `verify_evidence_manifest_cmd`](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/src-tauri/src/commands.rs) with `manifestPath`, either `keyFile` or `customPassword`, and optionally `selectedFilePath` for one media file. Read the [verification results](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/src-tauri/src/evidence.rs) separately.
+The desktop interface has no manifest verification form. Integrations can call the [Tauri command `verify_evidence_manifest_cmd`](https://github.com/SELFEMO/privacy_watermark_codec/blob/90b1a31db054966673ab39d1e95436ad8d13b2fb/src-tauri/src/commands.rs) with `manifestPath`, either `keyFile` or `customPassword`, and optionally `selectedFilePath` for one media file. Read the [verification results](https://github.com/SELFEMO/privacy_watermark_codec/blob/90b1a31db054966673ab39d1e95436ad8d13b2fb/src-tauri/src/evidence.rs) separately.
 
 - `manifestStatus` reports `ok` or `mismatch` for the key-bound check. `status` repeats that result. Password verification uses the stored derivation settings. Older records missing these settings may require the original key file.
 - `selectedFileStatus` reports `matches_original`, `matches_output` or `mismatch` against **any entry** in the manifest. Use `selectedFileSha256` to locate the exact entry. Omitting the file returns `not_checked`. A manifest mismatch makes the file comparison unreliable.

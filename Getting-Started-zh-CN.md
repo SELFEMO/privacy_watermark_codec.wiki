@@ -1,8 +1,8 @@
-[首页](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  [English](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Getting-Started)  ·  **简体中文**  ·  [v2.0.1](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1)  /  [main · `bea1e6d`](https://github.com/SELFEMO/privacy_watermark_codec/tree/bea1e6d0b7db7351ad60f065514a369a3fb55f45)
+[首页](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  [English](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Getting-Started)  ·  **简体中文**  ·  [正式版 v2.0.1](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1)  /  [main · v2.0.2 待发布 · `90b1a31`](https://github.com/SELFEMO/privacy_watermark_codec/tree/90b1a31db054966673ab39d1e95436ad8d13b2fb)
 
 # 快速开始
 
-首次使用可下载 [v2.0.1 正式安装包](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1)，按[安装指南](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Installation-zh-CN)操作。[从 `main` 构建](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Development-zh-CN)的应用也可能显示 2.0.1。两者都可按以下步骤处理图片。处理视频前可先[确认内置工具版本](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FFmpeg-zh-CN)。
+首次使用可下载 [v2.0.1 正式安装包](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1)，按[安装指南](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Installation-zh-CN)操作。下面的步骤也适用于[从源码构建的 v2.0.2](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Development-zh-CN)。处理视频前可先[确认内置工具版本](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FFmpeg-zh-CN)。
 
 先用一张原尺寸照片 `harbor.jpg` 和一个可写的空文件夹试一次。目标是只凭成品和密钥读回交付编号。
 

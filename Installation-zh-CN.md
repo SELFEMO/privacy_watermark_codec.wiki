@@ -1,10 +1,10 @@
-[首页](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  [English](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Installation)  ·  **简体中文**  ·  [v2.0.1](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1)  /  [main · `bea1e6d`](https://github.com/SELFEMO/privacy_watermark_codec/tree/bea1e6d0b7db7351ad60f065514a369a3fb55f45)
+[首页](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  [English](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Installation)  ·  **简体中文**  ·  [正式版 v2.0.1](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1)  /  [main · v2.0.2 待发布 · `90b1a31`](https://github.com/SELFEMO/privacy_watermark_codec/tree/90b1a31db054966673ab39d1e95436ad8d13b2fb)
 
 # 安装与卸载
 
 [v2.0.1 正式版](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1)于 2026 年 12 月 20 日从 [`86901e6`](https://github.com/SELFEMO/privacy_watermark_codec/tree/86901e685fb94a092e15d22718841ca5fa717fdc) 发布。**Assets** 包含 2 个 Windows NSIS 安装程序、2 个 macOS DMG，以及 Linux 两种架构各一份 DEB 和 RPM。MSI 和 AppImage 属于可选构建格式，该版未发布这两种附件。
 
-按实际运行应用的电脑选择文件。正式版使用第三方媒体工具。需要项目自编译的 FFmpeg 8.1.4 时，可[从 `main` 构建](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Development-zh-CN)提交 `bea1e6d`。两类安装包都内置工具，满足系统运行环境要求并安装后即可离线处理本地媒体。详见[版本、许可与源码](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FFmpeg-zh-CN)。
+按运行应用的电脑选择安装包。v2.0.1 使用第三方媒体工具。v2.0.2 发布前，如需体验项目自编译的 FFmpeg 8.1.4，可[从 `main` 的 `90b1a31` 构建](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Development-zh-CN)。两个版本都内置工具，安装应用并满足系统运行环境要求后即可离线处理本地视频。详见[版本、许可与源码](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FFmpeg-zh-CN)。
 
 | 系统 | 如何查看 | 选择 |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ Apple 芯片 Mac 请选择原生 ARM64 版。若正在这类设备上运行 Inte
 
 打开 `privacy-watermark-codec-macos-arm64.dmg` 或 `privacy-watermark-codec-macos-x64.dmg`。在访达中将 **Privacy Watermark Codec** 拖到**应用程序**，复制完成后弹出镜像，再从“应用程序”启动。手动安装的应用可在退出后移到废纸篓。
 
-v2.0.1 构建采用临时签名（ad hoc），未配置 Apple Developer ID 签名或公证。如果系统无法验证开发者，先确认来源与文件完整性，再参阅 [Apple 的说明](https://support.apple.com/zh-cn/102445)。如果系统提示应用已损坏，请停止打开，检查处理器架构，将 DMG 的 SHA-256 与该版本对应附件的摘要比对，再验证已安装的应用。
+v2.0.1 正式版和[本地构建的 v2.0.2](https://github.com/SELFEMO/privacy_watermark_codec/blob/main/VALIDATION.md#v202-验证记录) 均采用临时签名（ad hoc），未配置 Apple Developer ID 签名或公证。如果系统无法验证开发者，先确认来源与文件完整性，再参阅 [Apple 的说明](https://support.apple.com/zh-cn/102445)。如果系统提示应用已损坏，请停止打开，检查处理器架构，将 DMG 的 SHA-256 与该版本对应附件的摘要比对，再验证已安装的应用。
 
 ```sh
 codesign --verify --deep --strict --verbose=2 "/Applications/Privacy Watermark Codec.app"
@@ -51,7 +51,7 @@ codesign --verify --deep --strict --verbose=2 "/Applications/Privacy Watermark C
 - **Debian / Ubuntu** — `sudo apt install ./privacy-watermark-codec-linux-x64.deb`
 - **Fedora** — `sudo dnf install ./privacy-watermark-codec-linux-x64.rpm`
 
-安装后用普通账户从桌面菜单启动。卸载前先退出应用，再用原包管理器移除。可按 [Linux 安装与卸载指南](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/LINUX_BUILD.zh-CN.md#安装与卸载)从下载的文件查询包名。
+安装后用普通账户从桌面菜单启动。卸载前先退出应用，再用原包管理器移除。可按 [Linux 安装与卸载指南](https://github.com/SELFEMO/privacy_watermark_codec/blob/90b1a31db054966673ab39d1e95436ad8d13b2fb/LINUX_BUILD.zh-CN.md#安装与卸载)从下载的文件查询包名。
 
 **AppImage（可选源码构建）** 需与运行设备架构匹配。在文件属性中允许作为程序执行，再用普通账户从桌面打开。退出后删除文件即可移除程序，FFmpeg 缓存仍可能留在[用户数据目录](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Privacy-and-Storage-zh-CN)。挂载失败或图标未更新时，请参阅 [Linux 常见问题](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FAQ-zh-CN#linux-桌面与-appimage)。
 
@@ -61,7 +61,7 @@ codesign --verify --deep --strict --verbose=2 "/Applications/Privacy Watermark C
 
 在 Linux 上，Homebrew 使用 `ar` 和 `tar` 解开 DEB。应用依赖系统的 GTK 3 和 WebKitGTK 4.1 运行库。模板会保留 Cask 解包目录内的 `usr/lib/Privacy Watermark Codec/vendor/ffmpeg/`。在**诊断**中，工具路径应指向该目录下与应用架构对应的 `linux_x64/` 或 `linux_arm64/`。
 
-**Linux x64 实机记录** — [2.0.1 安装验证](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/VALIDATION.md#linux-x64-homebrew-cask-201)覆盖 Ubuntu 26.04.1 上的桌面启动、图标加载和三项媒体工具校验。从系统 DEB 切换时，先退出应用并用原包管理器移除旧包，再执行下方第一条命令。只有已由 Homebrew 安装的 Cask 才能用 `brew upgrade --cask` 升级。
+**Linux x64 实机记录** — [2.0.1 安装验证](https://github.com/SELFEMO/privacy_watermark_codec/blob/90b1a31db054966673ab39d1e95436ad8d13b2fb/VALIDATION.md#linux-x64-homebrew-cask-201)覆盖 Ubuntu 26.04.1 上的桌面启动、图标加载和三项媒体工具校验。从系统 DEB 切换时，先退出应用并用原包管理器移除旧包，再执行下方第一条命令。只有已由 Homebrew 安装的 Cask 才能用 `brew upgrade --cask` 升级。
 
 下面三行依次用于**安装**、**升级**和**卸载**，按需执行一行。后续操作请沿用同一包管理器。
 

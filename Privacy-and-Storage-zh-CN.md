@@ -1,4 +1,4 @@
-[首页](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  [English](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Privacy-and-Storage)  ·  **简体中文**  ·  [v2.0.1](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1)  /  [main · `bea1e6d`](https://github.com/SELFEMO/privacy_watermark_codec/tree/bea1e6d0b7db7351ad60f065514a369a3fb55f45)
+[首页](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  [English](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Privacy-and-Storage)  ·  **简体中文**  ·  [正式版 v2.0.1](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1)  /  [main · v2.0.2 待发布 · `90b1a31`](https://github.com/SELFEMO/privacy_watermark_codec/tree/90b1a31db054966673ab39d1e95436ad8d13b2fb)
 
 # 隐私与存储
 
@@ -16,7 +16,7 @@
 
 ## 去哪里找编码结果
 
-至少一个文件编码成功后，在结果区点击**打开输出目录**。[输出位置](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/src-tauri/src/commands.rs)取决于密钥模式。以下为目录和文件名示例，发生重名时目录名可能带额外后缀。
+至少一个文件编码成功后，在结果区点击**打开输出目录**。[输出位置](https://github.com/SELFEMO/privacy_watermark_codec/blob/90b1a31db054966673ab39d1e95436ad8d13b2fb/src-tauri/src/commands.rs)取决于密钥模式。以下为目录和文件名示例，发生重名时目录名可能带额外后缀。
 
 | 密钥模式 | 打开的目录 | 需要保护的文件 |
 | --- | --- | --- |
@@ -28,7 +28,7 @@
 
 ## 去哪里找运行数据
 
-[存储模块](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/src-tauri/src/storage.rs)优先使用可执行文件旁的 `PrivacyWatermarkCodecData/`。该目录不可写时，在以下用户数据根目录下使用 `privacy-watermark-codec/PrivacyWatermarkCodecData/`。Linux 系统级安装常见这种情况。编码的输出目录由用户另行选择。
+[存储模块](https://github.com/SELFEMO/privacy_watermark_codec/blob/90b1a31db054966673ab39d1e95436ad8d13b2fb/src-tauri/src/storage.rs)优先使用可执行文件旁的 `PrivacyWatermarkCodecData/`。该目录不可写时，在以下用户数据根目录下使用 `privacy-watermark-codec/PrivacyWatermarkCodecData/`。Linux 系统级安装常见这种情况。编码的输出目录由用户另行选择。
 
 | 平台 | 用户数据根目录 |
 | --- | --- |
@@ -38,7 +38,7 @@
 
 - `webview-data/` 是应用指定的 WebView 数据目录。界面会在本地保存语言和缩放偏好。
 - `work/` 存放视频任务的临时工作目录，可能包含抽取的视频帧。
-- `ffmpeg-cache/<平台>/` 存放从 Linux AppImage 的 `.pwcbin` 资源还原的工具。打开“诊断”时就可能生成缓存。[运行时](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/src-tauri/src/ffmpeg.rs)会复用与清单 SHA-256 一致的副本，重新还原缺失或已变动的文件，并在处理视频前校验工具。
+- `ffmpeg-cache/<平台>/` 存放从 Linux AppImage 的 `.pwcbin` 资源还原的工具。打开“诊断”时就可能生成缓存。[运行时](https://github.com/SELFEMO/privacy_watermark_codec/blob/90b1a31db054966673ab39d1e95436ad8d13b2fb/src-tauri/src/ffmpeg.rs)会复用与清单 SHA-256 一致的副本，重新还原缺失或已变动的文件，并在处理视频前校验工具。
 
 ### 为什么 AppImage 显示缓存路径？
 
@@ -52,7 +52,7 @@
 
 macOS 的红色关闭按钮和 Command-W 会隐藏窗口，任务继续运行。要退出应用，请使用应用菜单或 Command-Q。任务执行期间选择**取消任务并退出**会等待清理结束。通过程序坞菜单退出会跳过此确认。退出前请保存所需的界面结果。
 
-退出应用后再检查残留。清理临时数据前先保留原件、成品、密钥和清单。[NSIS 卸载程序](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/src-tauri/windows/installer-hooks.nsh)会删除安装目录内的 `PrivacyWatermarkCodecData/`。用户数据目录和选定的输出目录请分别检查。
+退出应用后再检查残留。清理临时数据前先保留原件、成品、密钥和清单。[NSIS 卸载程序](https://github.com/SELFEMO/privacy_watermark_codec/blob/90b1a31db054966673ab39d1e95436ad8d13b2fb/src-tauri/windows/installer-hooks.nsh)会删除安装目录内的 `PrivacyWatermarkCodecData/`。用户数据目录和选定的输出目录请分别检查。
 
 ---
 

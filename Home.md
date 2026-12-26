@@ -1,6 +1,6 @@
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/SELFEMO/privacy_watermark_codec/assets/logo.png" width="112" height="112" alt="Privacy Watermark Codec"></p>
 <h1 align="center">Privacy Watermark Codec<br>图隐私水印编解码器</h1>
-<p align="center"><a href="https://github.com/SELFEMO/privacy_watermark_codec/wiki/Getting-Started">English</a>　·　<a href="https://github.com/SELFEMO/privacy_watermark_codec/wiki/Getting-Started-zh-CN">简体中文</a>　·　v2.0.1 · main</p>
+<p align="center"><a href="https://github.com/SELFEMO/privacy_watermark_codec/wiki/Getting-Started">English</a>　·　<a href="https://github.com/SELFEMO/privacy_watermark_codec/wiki/Getting-Started-zh-CN">简体中文</a>　·　v2.0.1 · main v2.0.2</p>
 
 Add an encrypted note to a photo or video, read it back with a key or password, or scan an unfamiliar image for clues. The desktop app processes your files locally.
 
@@ -10,14 +10,18 @@ Add an encrypted note to a photo or video, read it back with a key or password, 
 
 ## Which build do I have? · 我用的是哪个版本？
 
-Both builds can display **2.0.1**. Use the download source and **Diagnostics** to tell them apart. 两者都可能显示 **2.0.1**，请结合安装来源和**诊断**页辨别。
+**v2.0.1** is the current release. **v2.0.2** is available to build from source. Both include video tools for offline use.
+
+当前正式版为 **v2.0.1**。**v2.0.2** 尚未发布，可从源码构建。两者都内置媒体工具，安装后可离线处理视频。
 
 | Build · 版本 | English | 简体中文 |
 | --- | --- | --- |
 | [v2.0.1 · 2026-12-20](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1) | Eight installers built from [`86901e6`](https://github.com/SELFEMO/privacy_watermark_codec/tree/86901e685fb94a092e15d22718841ca5fa717fdc). The release uses third-party FFmpeg tools. Its assets do not include the new 8.1.4 source archive. | [`86901e6`](https://github.com/SELFEMO/privacy_watermark_codec/tree/86901e685fb94a092e15d22718841ca5fa717fdc) 对应的 8 份安装包使用第三方 FFmpeg，发行附件中没有新版 8.1.4 源码包。 |
-| [main · `bea1e6d`](https://github.com/SELFEMO/privacy_watermark_codec/tree/bea1e6d0b7db7351ad60f065514a369a3fb55f45) | [Build from source](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Development) for the project's own FFmpeg 8.1.4 and FFprobe. Packaged apps omit `ffplay`. | [从源码构建](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Development-zh-CN)可使用项目自行编译的 FFmpeg 8.1.4 和 FFprobe，安装包不含 `ffplay`。 |
+| [main · v2.0.2 · `90b1a31`](https://github.com/SELFEMO/privacy_watermark_codec/tree/90b1a31db054966673ab39d1e95436ad8d13b2fb) | [Build from source](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Development) for the project’s own `ffmpeg` and `ffprobe` 8.1.4. Packages omit `ffplay`. | [从源码构建](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Development-zh-CN)可使用项目自编译的 `ffmpeg` 和 `ffprobe` 8.1.4。安装包不含 `ffplay`。 |
 
 [Download center](https://selfemo.github.io/privacy_watermark_codec/?lang=en#download) · [下载中心](https://selfemo.github.io/privacy_watermark_codec/?lang=zh-CN#download)　|　[FFmpeg, licenses and source](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FFmpeg) · [FFmpeg、许可与源码](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FFmpeg-zh-CN)
+
+[Platform checks](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Development#platform-verification-records) · [各平台验证记录](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Development-zh-CN#各平台验证记录)
 
 ## Choose a task · 选择操作
 
@@ -47,4 +51,4 @@ Both builds can display **2.0.1**. Use the download source and **Diagnostics** t
 
 ---
 
-[Website · 官网](https://selfemo.github.io/privacy_watermark_codec/)　·　[main · 源码](https://github.com/SELFEMO/privacy_watermark_codec/tree/bea1e6d0b7db7351ad60f065514a369a3fb55f45)　·　[Releases · 下载](https://github.com/SELFEMO/privacy_watermark_codec/releases)　·　[Issues · 反馈](https://github.com/SELFEMO/privacy_watermark_codec/issues)
+[Website · 官网](https://selfemo.github.io/privacy_watermark_codec/)　·　[main · v2.0.2 源码](https://github.com/SELFEMO/privacy_watermark_codec/tree/90b1a31db054966673ab39d1e95436ad8d13b2fb)　·　[Releases · 下载](https://github.com/SELFEMO/privacy_watermark_codec/releases)　·　[Issues · 反馈](https://github.com/SELFEMO/privacy_watermark_codec/issues)

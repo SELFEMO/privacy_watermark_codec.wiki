@@ -1,8 +1,8 @@
-[Home](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  **English**  ·  [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Getting-Started-zh-CN)  ·  [v2.0.1](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1)  /  [main · `bea1e6d`](https://github.com/SELFEMO/privacy_watermark_codec/tree/bea1e6d0b7db7351ad60f065514a369a3fb55f45)
+[Home](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  **English**  ·  [简体中文](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Getting-Started-zh-CN)  ·  [v2.0.1 release](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1)  /  [main · v2.0.2 unreleased · `90b1a31`](https://github.com/SELFEMO/privacy_watermark_codec/tree/90b1a31db054966673ab39d1e95436ad8d13b2fb)
 
 # Quick start
 
-For your first watermark, use an [installer from v2.0.1](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1) or follow the [installation guide](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Installation). A [build from `main`](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Development) can also display 2.0.1. The steps below apply to both. [Check which media tools you have](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FFmpeg) before working with video.
+For your first watermark, [download v2.0.1](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1) and follow the [installation guide](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Installation). The steps below also work with [v2.0.2 built from source](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Development). Before working with video, [check which media tools you have](https://github.com/SELFEMO/privacy_watermark_codec/wiki/FFmpeg).
 
 Start with one full-resolution photograph named `harbor.jpg` and a writable empty folder. The goal is to read back a delivery reference using only the marked copy and its key.
 

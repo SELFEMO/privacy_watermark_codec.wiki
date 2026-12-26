@@ -1,4 +1,4 @@
-[首页](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  [English](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Tamper-Detection)  ·  **简体中文**  ·  [v2.0.1](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1)  /  [main · `bea1e6d`](https://github.com/SELFEMO/privacy_watermark_codec/tree/bea1e6d0b7db7351ad60f065514a369a3fb55f45)
+[首页](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Home)  /  [English](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Tamper-Detection)  ·  **简体中文**  ·  [正式版 v2.0.1](https://github.com/SELFEMO/privacy_watermark_codec/releases/tag/release-v2.0.1)  /  [main · v2.0.2 待发布 · `90b1a31`](https://github.com/SELFEMO/privacy_watermark_codec/tree/90b1a31db054966673ab39d1e95436ad8d13b2fb)
 
 # 篡改检测与判读
 
@@ -26,9 +26,9 @@ flowchart TD
 | 存在可疑变化 | 结论仍不确定。平滑渐变和亮度近似的区域可能因量化而变化，建议找处理更少的副本对照。 |
 | 检测到修改 | 检出了变化或几何变换。检查裁剪、覆盖和方向变化，仅凭这个标签无法推断修改意图。 |
 
-[检测详情](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/src/components/DecodePanel.vue)在有「疑似篡改分区」时只显示数量，界面没有区域标注图或原图对照视图。「纠正码字」反映恢复正文时的纠错情况，不能用来统计编辑次数。
+[检测详情](https://github.com/SELFEMO/privacy_watermark_codec/blob/90b1a31db054966673ab39d1e95436ad8d13b2fb/src/components/DecodePanel.vue)在有「疑似篡改分区」时只显示数量，界面没有区域标注图或原图对照视图。「纠正码字」反映恢复正文时的纠错情况，不能用来统计编辑次数。
 
-界面上标为「持钥校验码」的数值实际是[两份画面指纹的距离](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/crates/watermark-core/src/watermark.rs)。即使距离为零，几何变化或分区差异仍可能触发提示。要核对文件摘要，请使用[证据清单](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Evidence-zh-CN)。
+界面上标为「持钥校验码」的数值实际是[两份画面指纹的距离](https://github.com/SELFEMO/privacy_watermark_codec/blob/90b1a31db054966673ab39d1e95436ad8d13b2fb/crates/watermark-core/src/watermark.rs)。即使距离为零，几何变化或分区差异仍可能触发提示。要核对文件摘要，请使用[证据清单](https://github.com/SELFEMO/privacy_watermark_codec/wiki/Evidence-zh-CN)。
 
 ## 判读视频时间轴
 
@@ -43,7 +43,7 @@ flowchart TD
 
 上表是判读示意。单个不可读帧无法独立证明某种编辑。**原始缺失帧**已包含删除和替换，统计时不要重复相加。即便帧身份还在，画面内容也可能被修改。
 
-「部分恢复」表示读到了文字，但[整段视频的认证](https://github.com/SELFEMO/privacy_watermark_codec/blob/bea1e6d0b7db7351ad60f065514a369a3fb55f45/src-tauri/src/video.rs)未通过。例如，有效帧为 `4/4`、声明总帧为 4，仍可能存在错序。反过来，即使所有帧身份都通过认证，画面判断也可能显示「检测到修改」。请分别查看内容修改帧、不确定帧和几何变换帧的数量。
+「部分恢复」表示读到了文字，但[整段视频的认证](https://github.com/SELFEMO/privacy_watermark_codec/blob/90b1a31db054966673ab39d1e95436ad8d13b2fb/src-tauri/src/video.rs)未通过。例如，有效帧为 `4/4`、声明总帧为 4，仍可能存在错序。反过来，即使所有帧身份都通过认证，画面判断也可能显示「检测到修改」。请分别查看内容修改帧、不确定帧和几何变换帧的数量。
 
 没有帧身份的历史视频在「声明总帧」处显示 `-`。即便现存帧全部通过认证，原始时序仍可能无法判定。
 
